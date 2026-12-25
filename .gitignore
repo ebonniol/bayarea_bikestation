@@ -22,6 +22,11 @@ secrets.*
 !/outputs/reports/station_inventory_map.html
 !/outputs/reports/origin_destination_map.html
 *.csv
+!/outputs/reports/forecast_*.csv
+!/outputs/reports/feature_registry.csv
+!/outputs/reports/model_comparison.csv
+!/outputs/reports/model_ranking.csv
+!/outputs/reports/model_metadata.json
 *.parquet
 *.duckdb*
 *.joblib
@@ -32,3 +37,5 @@ secrets.*
 /outputs/processed/
 /outputs/phase2*/
 *.tmp
+/phase4_review.zip
+/phase*_review*.zip

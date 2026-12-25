@@ -1,0 +1,48 @@
+feature,dataset,field,transformation,grain,available,missing,risk,models,rationale
+station_id,station_hour,station_id,Registry value,station-hour,Registry assumed known,Required,Metadata revisions,Tree + GLM,Spatial heterogeneity
+city_code,station_hour,city,Alphabetical registry index,station-hour,Registry assumed known,Required,Metadata revisions,Tree,Spatial heterogeneity
+hour,station_hour,hour_start,"Local component or unit circle (24 h, 7 d)",station-hour,Calendar,Required,Clock ambiguity,Tree + GLM,Recurring schedule
+dow,station_hour,hour_start,Monday=0,station-hour,Calendar,Required,Clock ambiguity,Tree + GLM,Recurring schedule
+month,station_hour,hour_start,"Local component or unit circle (24 h, 7 d)",station-hour,Calendar,Required,Clock ambiguity,Tree + GLM,Recurring schedule
+season,station_hour,hour_start,DJF MAM JJA SON,station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+weekend,station_hour,hour_start,Saturday or Sunday,station-hour,Calendar,Required,Clock ambiguity,Tree + GLM,Recurring schedule
+holiday,station_hour,hour_start,Federal statutory date,station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+observed,station_hour,hour_start,Federal calendar including observance,station-hour,Calendar,Required,Clock ambiguity,Tree + GLM,Recurring schedule
+am,station_hour,hour_start,07–09,station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+pm,station_hour,hour_start,16–18,station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+sin_hour,station_hour,hour_start,"Local component or unit circle (24 h, 7 d)",station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+cos_hour,station_hour,hour_start,"Local component or unit circle (24 h, 7 d)",station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+sin_dow,station_hour,hour_start,"Local component or unit circle (24 h, 7 d)",station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+cos_dow,station_hour,hour_start,"Local component or unit circle (24 h, 7 d)",station-hour,Calendar,Required,Clock ambiguity,Tree,Recurring schedule
+arrivals_hour,station_hour,arrivals,Expanding station × hour mean,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+arrivals_type,station_hour,arrivals,Expanding station × hour × weekend mean,station-hour,Completed day before cutoff,hour → 0,Must exclude issue day,Tree + historical GLM (own target),Historical level or variability
+arrivals_week,station_hour,arrivals,Expanding station × hour × weekday mean,station-hour,Completed day before cutoff,type → hour → 0,Must exclude issue day,Tree + historical GLM (own target),Historical level or variability
+arrivals_lag1,station_hour,arrivals,One nominal day earlier,station-hour,Completed day before cutoff,week → type → hour → 0,Must exclude issue day,Tree,Historical level or variability
+arrivals_lag7,station_hour,arrivals,Seven nominal days earlier,station-hour,Completed day before cutoff,week → type → hour → 0,Must exclude issue day,Tree,Historical level or variability
+arrivals_lag14,station_hour,arrivals,Fourteen nominal days earlier,station-hour,Completed day before cutoff,week → type → hour → 0,Must exclude issue day,Tree,Historical level or variability
+arrivals_rolling,station_hour,arrivals,Same hour mean over previous 28 labels,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree + historical GLM (own target),Historical level or variability
+arrivals_sd,station_hour,arrivals,28-label population SD,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+arrivals_zero,station_hour,arrivals,Expanding same-hour zero fraction,station-hour,Completed day before cutoff,-1,Must exclude issue day,Tree,Historical level or variability
+arrivals_total,station_hour,arrivals,Last eligible calendar day sum,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+arrivals_city,station_hour,arrivals,Expanding city-hour mean of daily station means,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+departures_hour,station_hour,departures,Expanding station × hour mean,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+departures_type,station_hour,departures,Expanding station × hour × weekend mean,station-hour,Completed day before cutoff,hour → 0,Must exclude issue day,Tree + historical GLM (own target),Historical level or variability
+departures_week,station_hour,departures,Expanding station × hour × weekday mean,station-hour,Completed day before cutoff,type → hour → 0,Must exclude issue day,Tree + historical GLM (own target),Historical level or variability
+departures_lag1,station_hour,departures,One nominal day earlier,station-hour,Completed day before cutoff,week → type → hour → 0,Must exclude issue day,Tree,Historical level or variability
+departures_lag7,station_hour,departures,Seven nominal days earlier,station-hour,Completed day before cutoff,week → type → hour → 0,Must exclude issue day,Tree,Historical level or variability
+departures_lag14,station_hour,departures,Fourteen nominal days earlier,station-hour,Completed day before cutoff,week → type → hour → 0,Must exclude issue day,Tree,Historical level or variability
+departures_rolling,station_hour,departures,Same hour mean over previous 28 labels,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree + historical GLM (own target),Historical level or variability
+departures_sd,station_hour,departures,28-label population SD,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+departures_zero,station_hour,departures,Expanding same-hour zero fraction,station-hour,Completed day before cutoff,-1,Must exclude issue day,Tree,Historical level or variability
+departures_total,station_hour,departures,Last eligible calendar day sum,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+departures_city,station_hour,departures,Expanding city-hour mean of daily station means,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+imbalance,station_hour,"arrivals, departures",Rolling inbound minus outbound,station-hour,Completed day before cutoff,Zero if no prior history,Must exclude issue day,Tree,Historical level or variability
+latitude,station_hour,latitude,Registry value,station-hour,Registry assumed known,Required,Metadata revisions,Tree,Spatial heterogeneity
+longitude,station_hour,longitude,Registry value,station-hour,Registry assumed known,Required,Metadata revisions,Tree,Spatial heterogeneity
+dock_count,station_hour,dock_count,Registry value,station-hour,Registry assumed known,Required,Metadata revisions,Tree,Spatial heterogeneity
+prior_util,station_hour,avg_bikes / avg_capacity,Prior ordinary station-hour mean fraction,station-hour,Completed day before cutoff,-1,Must exclude issue day,Tree,Historical level or variability
+realized_weather,historical only,realized_weather,excluded,diagnostic,after issue,none,future leakage,none,Unavailable
+target_hour_stock,historical only,target_hour_stock,excluded,diagnostic,after issue,none,future leakage,none,Unavailable
+realized_rider_mix,historical only,realized_rider_mix,excluded,diagnostic,after issue,none,future leakage,none,Unavailable
+closure_flags,historical only,closure_flags,excluded,diagnostic,after issue,none,future leakage,none,Unavailable
+inventory_residual,historical only,inventory_residual,excluded,diagnostic,after issue,none,future leakage,none,Unavailable

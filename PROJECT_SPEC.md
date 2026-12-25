@@ -257,3 +257,15 @@ At the end, provide a concise summary of:
 7. Decisions requiring my approval.
 
 Stop after completing Phase 1. Do not begin data cleaning, model training, optimization, or application development.
+
+## Phase 4 methodology addendum · 2026-12-25
+
+The original scope above records the initial proposal and Phase 1 stopping point. Subsequent owner approvals covered cleaning, EDA, forecasting and this Phase 4.1 historical handoff. This amendment preserves the proposal and records the validated design.
+
+- Forecast recorded arrivals and departures separately across five pooled cities at local midnight. Use nominal Pacific hourly labels and ordinary hours for scoring. Keep latent demand hypothetical. The primary models exclude realized future weather and inventory.
+- Expand the training window monthly from the end of 2014 through six January–June 2015 validation folds. Preserve July–August 2015 for the final backtest with the specification frozen before scoring. Earlier descriptive EDA included these dates.
+- Retain the LightGBM hurdle model as the hourly winner and historical Poisson regression as an inventory comparison. Linear regression, CART and random forest remain unevaluated proposals. The validated count-model comparison did not implement them.
+- Publish unchanged means from the midnight caches. Keep observations and retrospective cumulative errors separate. The existing marginal uncertainty applies only to hurdle means. Earlier cutoffs and smoke runs use isolated directories.
+- Future simulation must track trips in transit and explicitly account for boundary or external inventory. Evaluate cities separately initially. No approval for simulation, optimization, additional models, weather scenarios or corrections follows from this addendum.
+
+See [operational readiness](outputs/reports/forecast_operational_readiness.md) for definitions, limitations and the reproducible handoff.

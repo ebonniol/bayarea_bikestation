@@ -1,0 +1,62 @@
+{
+  "model": "hurdle",
+  "baseline": "poisson_history",
+  "advance": 0,
+  "smoke": false,
+  "version": "4.0",
+  "parameters": {
+    "seed": 409,
+    "num_threads": 4,
+    "verbosity": -1,
+    "learning_rate": 0.12,
+    "max_bin": 63,
+    "min_data_in_leaf": 80,
+    "force_col_wise": true,
+    "deterministic": true
+  },
+  "validation_months": [
+    "2015-01",
+    "2015-02",
+    "2015-03",
+    "2015-04",
+    "2015-05",
+    "2015-06"
+  ],
+  "test": "2015-07-01 through 2015-08-31",
+  "initial_training_end": "2014-12-31",
+  "seed": 409,
+  "python": "3.12.14",
+  "packages": {
+    "duckdb": "1.4.4",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "lightgbm": "4.6.0",
+    "holidays": "0.80",
+    "plotly": "6.3.0",
+    "psutil": "7.0.0"
+  },
+  "inputs": {
+    "station_hour.parquet": "03cc9ef8ea4652a29a2c9797a3f7f23ed6eb5be02dbf8d779a61a70c6c941c4e",
+    "trips_clean.parquet": "09fbf1e8d9da57f9eae8f16bccfa7664d074a3a4a8f526ef777a8cbe7286485e"
+  },
+  "candidates": [
+    "weekly_mean",
+    "naive",
+    "poisson",
+    "poisson_history",
+    "nb2",
+    "calendar",
+    "history",
+    "context",
+    "deep",
+    "hurdle"
+  ],
+  "rounds": 75,
+  "leaves": {
+    "default": 31,
+    "deep": 63
+  },
+  "elapsed_s_before_checks": 740.7447127999912,
+  "peak_working_set_bytes": 2237145088
+}

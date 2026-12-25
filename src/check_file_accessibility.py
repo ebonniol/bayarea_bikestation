@@ -1,4 +1,4 @@
-"""Read-only output checks. Default scope includes local Phase 1–3 deliverables."""
+"""Read-only output checks. Default scope includes local Phase 1–4.1 deliverables."""
 import argparse
 import ast
 import json
@@ -19,10 +19,21 @@ TABLES = {
 }
 REPORTS = """data_audit.md station_network_map.html data_cleaning_report.md
 data_dictionary.md eda_dashboard.html exploratory_data_analysis.md
-station_demand_map.html station_inventory_map.html origin_destination_map.html""".split()
+station_demand_map.html station_inventory_map.html origin_destination_map.html
+forecasting_dashboard.html forecasting_report.md forecast_schema.md model_metadata.json
+feature_registry.csv model_comparison.csv model_ranking.csv forecast_training.csv
+forecast_ablation.csv forecast_folds.csv forecast_cities.csv forecast_stations.csv
+forecast_groups.csv forecast_sensitivity.csv forecast_uncertainty.csv forecast_zeros.csv
+forecast_importance.csv forecast_dependence.csv forecast_operations.csv
+forecast_operational_readiness.md""".split()
 
 
 def inventory():
+    for name in ("hurdle","poisson_history","hourly_errors","station_days"):
+        yield OUT / "handoff" / (name + ".parquet")
+    for name in ("validation","test","uncertainty","actuals","operational_example",
+                 "latent_examples","block_draw","planning_example"):
+        yield OUT / "forecasts" / (name + ".parquet")
     yield from (OUT / "reports" / name for name in REPORTS)
     yield from (OUT / "processed" / (name + ".parquet") for name in TABLES)
     yield OUT / "processed/station_weather_crosswalk.csv"
@@ -78,7 +89,7 @@ def inspect(path, db, preview):
             if expected and count != expected:
                 raise ValueError(f"{count} rows, expected {expected}")
         return f"{count} rows, {len(schema)} columns, {len(sample)} sampled"
-    if ext not in (".md", ".html", ".py", ".json", ".ipynb"):
+    if ext not in (".md", ".html", ".py", ".js", ".json", ".ipynb"):
         return "format unsupported by validator, byte access only"
     encoding = "utf-16" if prefix in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
     text = path.read_text(encoding=encoding)

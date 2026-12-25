@@ -2,3 +2,9 @@ duckdb==1.4.4
 folium==0.20.0
 holidays==0.80
 plotly==6.3.0
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+lightgbm==4.6.0
+psutil==7.0.0
+python-dateutil==2.9.0.post0
