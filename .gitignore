@@ -43,3 +43,6 @@ secrets.*
 !/outputs/reports/redistribution_example.csv
 !/outputs/reports/inventory_run_metadata.json
 !/outputs/reports/inventory_simulation_dashboard.html
+
+!/outputs/reports/inventory_refinement_metadata.json
+!/outputs/reports/inventory_optimization_readiness.html

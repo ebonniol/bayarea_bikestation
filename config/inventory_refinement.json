@@ -1,0 +1,6 @@
+{
+ "planning":5105, "evaluation":95107, "evaluation_count":512,
+ "levels":[128,256,512,1024], "pilot":["2015-07-04","2015-08-25","2015-07-01","2015-08-09"],
+ "changed_share":0.15, "flip_share":0.03, "mean_gap":0.15,
+ "soft_rate":0.95, "loss_limit":1.0
+}

@@ -1,0 +1,15 @@
+model,criterion,eligible,infeasible,deliveries,pickups,supply,exact_days,additions,removals
+hurdle,joint_90,4270,1339,846,504,13265,244,0,0
+hurdle,loss_cap,4270,652,1393,1061,20837,244,0,0
+hurdle,separate_90,4270,1135,1410,765,13662,244,0,0
+hurdle,separate_95,4270,1421,1015,570,11613,244,0,0
+hurdle,separate_99,4270,1821,1254,441,8232,165,0,0
+hurdle,soft,4270,0,0,0,35458,305,0,0
+hurdle,weighted,4270,418,1790,1261,16976,255,0,0
+poisson_history,joint_90,4270,1357,711,486,13411,244,0,0
+poisson_history,loss_cap,4270,747,1440,861,20754,245,0,0
+poisson_history,separate_90,4270,1178,1248,724,13772,244,0,0
+poisson_history,separate_95,4270,1426,905,576,11695,244,0,0
+poisson_history,separate_99,4270,1816,1257,380,8289,173,0,0
+poisson_history,soft,4270,0,0,0,35458,305,0,0
+poisson_history,weighted,4270,525,1836,1279,16524,262,0,0
