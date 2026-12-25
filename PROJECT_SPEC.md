@@ -1,0 +1,259 @@
+﻿# Project: Bay Area Bike-Share Demand Forecasting and Fleet Optimization
+
+## Background
+
+I am a UC Berkeley Master of Analytics student with a bachelor's degree in Industrial Engineering from Purdue University. This project is being developed as a flagship project for my professional portfolio, demonstrating machine learning, forecasting, operations research, mathematical optimization, geospatial analytics, and decision-support application development.
+
+I will use ChatGPT separately for high-level project planning, methodological decisions, and reviewing results. You will be responsible for implementing, executing, testing, and maintaining the project files within VS Code.
+
+We will develop this project incrementally. Do not implement future phases until explicitly instructed.
+
+## Existing workspace
+
+The current repository contains:
+
+- `dataset/station.csv`
+- `dataset/status.csv`
+- `dataset/trip.csv`
+- `dataset/weather.csv`
+- `notebooks/data_clean.ipynb`
+- `notebooks/sfbayarea.ipynb`
+- `README.md`
+
+The CSV files are original datasets stored locally because of their size.
+
+The two notebooks are from a previous version of this academic project. They may be inspected for reference, but their methodology, data cleaning, and results should not automatically be considered correct.
+
+We will reconstruct the analytical pipeline from the original CSV files.
+
+Do not modify or delete the original datasets or notebooks.
+
+## Overall project objectives
+
+### 1. Data preparation and exploratory analysis
+
+Understand, clean, validate, and integrate the four original datasets.
+
+Analyze:
+
+- Dataset dimensions and structure.
+- Column names and data types.
+- Missing values and duplicate records.
+- Geographic coverage and station locations.
+- Station capacities and historical bicycle availability.
+- Historical trip volumes and patterns.
+- Hourly, daily, weekly, and seasonal demand.
+- Weather conditions and their relationship with bicycle demand.
+- Potential data quality issues and limitations.
+
+Create a reproducible data preparation pipeline.
+
+### 2. Machine learning and demand forecasting
+
+Develop a weather-sensitive predictive model for hourly bicycle arrivals and departures at individual bike-share stations.
+
+Potential features include station identifiers, geographic information, temporal variables, weather conditions, and historical demand information where appropriate.
+
+Compare several models, including:
+
+- Historical average or seasonal naive benchmark.
+- Linear Regression.
+- CART regression tree.
+- Random Forest Regressor.
+- Histogram Gradient Boosting Regressor.
+- Additional models only if justified.
+
+Use chronological training, validation, and testing splits to prevent temporal data leakage.
+
+Determine appropriate dataset filtering, aggregation, feature engineering, and evaluation methodology after exploratory analysis.
+
+Evaluate models using appropriate metrics such as MAE, RMSE, R², computational runtime, and station-level predictive performance.
+
+Do not invent model performance results.
+
+### 3. Station inventory forecasting
+
+Translate predicted hourly arrivals and departures into projected station inventory levels throughout the day.
+
+Account for:
+
+- Initial bicycle inventory.
+- Station capacity.
+- Bicycle shortages.
+- Full stations and unavailable docking capacity.
+- Expected unmet rental and return demand.
+- Required bicycle redistribution quantities.
+
+Retain hourly inventory projections rather than relying exclusively on net daily demand.
+
+### 4. Mathematical optimization
+
+Develop a bicycle redistribution optimization model.
+
+The model should eventually support multiple vehicles, multiple depots, vehicle capacity constraints, route duration constraints, and variable operating costs.
+
+Prioritize collecting surplus bicycles from stations and delivering them directly to stations with insufficient bicycles.
+
+Minimize unnecessary bicycle withdrawals from depots and excessive vehicle loads.
+
+The order in which stations are visited should account for bicycle pickups and deliveries, ensuring vehicle inventory remains feasible throughout each route.
+
+The optimization should determine the economically appropriate number of vehicles to deploy rather than requiring a fixed fleet size.
+
+Potential objective function components include:
+
+- Fixed vehicle deployment costs.
+- Distance-dependent transportation costs.
+- Driver labor costs.
+- Unmet rental demand penalties.
+- Unmet return demand penalties.
+- Depot bicycle withdrawal penalties.
+- Other operational costs where justified.
+
+The eventual formulation will likely resemble a capacitated, multi-depot bicycle rebalancing and vehicle routing problem rather than a conventional Traveling Salesman Problem.
+
+Actual depot locations, costs, and operational constraints must be verified or explicitly identified as assumptions.
+
+### 5. Interactive decision-support application
+
+Develop a professional, map-first application with ergonomics inspired by Google Maps without copying its visual identity.
+
+Potential functionality includes:
+
+- Interactive geographic map of bike-share stations.
+- Standard and satellite map layers.
+- Station-level predicted demand and inventory.
+- Bicycle surplus and deficit markers.
+- Weather overlays.
+- Color-coded optimized vehicle routes.
+- Warehouse and depot locations.
+- Date and time selection.
+- Hourly inventory timeline.
+- Collapsible configuration sidebar.
+- Adjustable economic parameters and operational constraints.
+- Optimization objective selection.
+- Scenario comparison.
+- Operational and model performance metrics.
+
+The application should be suitable for embedding into a personal portfolio website.
+
+Do not begin frontend implementation yet.
+
+## Development principles
+
+- Work incrementally, one analytical phase at a time.
+- Use separate, logically organized Python files for major analytical steps.
+- Keep reusable functions modular and avoid unnecessary duplication.
+- Use notebooks primarily for experimentation and interactive analysis.
+- Preserve reproducibility through documented dependencies, configuration, and random seeds.
+- Use relative file paths rather than machine-specific absolute paths.
+- Consider memory usage and computational efficiency when processing large datasets.
+- Use clear variable names and concise documentation.
+- Do not silently drop records, invent data, or assume undocumented relationships.
+- Explicitly distinguish observed data, predictions, assumptions, and synthetic demonstration data.
+- Do not push changes to GitHub without my instruction.
+- Never commit raw datasets, credentials, or unnecessarily large generated files.
+
+## CURRENT TASK — Phase 1: Repository setup and data audit
+
+Only implement this phase now.
+
+### A. Repository setup
+
+1. Inspect the existing repository structure and Git status.
+2. Create or update `.gitignore` to exclude the original `dataset/` directory, virtual environments, caches, credentials, and large generated artifacts.
+3. Check whether any large CSV files are already tracked by Git. Report this before making any changes to Git tracking or history.
+4. Create `PROJECT_SPEC.md` containing the overall project scope described above.
+5. Create `AGENTS.md` containing persistent development instructions and the incremental workflow.
+6. Establish an organized directory structure for source code, outputs, and future testing without creating unnecessary placeholder scripts.
+7. Preserve the existing README and original notebooks.
+
+### B. Data audit
+
+Create a Python script named `src/01_data_audit.py`.
+
+Inspect all four original CSV files independently before attempting to join or clean them.
+
+For each dataset, determine:
+
+- Filename and file size.
+- Number of rows and columns.
+- Exact column names.
+- Inferred data types.
+- Representative sample records.
+- Missing values and percentages by column.
+- Duplicate records.
+- Unique-value counts where relevant.
+- Numerical summary statistics.
+- Date and timestamp ranges.
+- Potential primary and foreign keys.
+- Potential data inconsistencies.
+
+For the station dataset, additionally investigate geographic coverage, coordinates, station identifiers, station capacities, and station opening dates if available.
+
+For the status dataset, investigate observation frequency, station inventory information, timestamp coverage, and whether reported bicycles and available docks are consistent with station capacity.
+
+For the trip dataset, investigate trip duration, departure and arrival timestamps, origin and destination station identifiers, and potential invalid records.
+
+For the weather dataset, investigate geographic identifiers, observation frequency, date coverage, measurement units, missing-value conventions, and available weather variables.
+
+Do not assume these columns exist. Determine their actual names and meanings from the files.
+
+### C. Dataset relationship analysis
+
+Determine how the four datasets could be integrated.
+
+Investigate:
+
+- Station identifiers across datasets.
+- Origin and destination station relationships.
+- Timestamp and date alignment.
+- Geographic relationships between stations and weather observations.
+- Join cardinalities.
+- Unmatched keys.
+- Risks of many-to-many joins and unintended row multiplication.
+- Whether station-hour aggregation should occur before joining datasets.
+
+Propose a data integration strategy, but do not implement the final merged dataset yet.
+
+### D. Original notebook review
+
+Inspect the existing notebooks without executing or modifying them.
+
+Summarize:
+
+- Original preprocessing approach.
+- Original model features and targets.
+- Original machine learning models.
+- Original inventory calculations.
+- Potentially reusable components.
+- Potential methodological issues.
+
+Treat this information as historical reference rather than automatically adopting it.
+
+### E. Deliverables
+
+Generate:
+
+- `src/01_data_audit.py`
+- `outputs/reports/data_audit.md`
+- `PROJECT_SPEC.md`
+- `AGENTS.md`
+- An appropriate `.gitignore`
+- A minimal dependency specification for this phase.
+
+Execute the audit script and verify that it runs successfully.
+
+Use memory-efficient methods where necessary, such as chunked CSV reading, and explicitly identify any statistics that are estimated rather than exact.
+
+At the end, provide a concise summary of:
+
+1. Files created or modified.
+2. Key findings for each dataset.
+3. Proposed dataset relationships.
+4. Data quality concerns.
+5. Original notebook findings.
+6. Recommended next steps.
+7. Decisions requiring my approval.
+
+Stop after completing Phase 1. Do not begin data cleaning, model training, optimization, or application development.
