@@ -1,0 +1,12 @@
+{
+ "base":"config/optimization.json",
+ "solver":"highs",
+ "modes":{"extended":{"rounds":40,"seconds":180,"gap":0.001},"fast":{"rounds":3,"seconds":0,"gap":0.1},"standard":{"rounds":12,"seconds":15,"gap":0.01},"thorough":{"rounds":30,"seconds":60,"gap":0.001}},
+ "instances":[25,35,36,37,27,30,26,12,0,4,8,21,28,29,31,32,33,34],
+ "extra":{"capacity16":{"Q":16},"capacity20":{"Q":20},"fleet3":{"fleet":3},"fleet4":{"fleet":4}},
+ "standard":[25,35,36,37,27,30,26,12,0,"capacity16","capacity20","fleet3","fleet4"],
+ "roads":["road_12","road_25","road_0","road_4","road_8"],
+ "extended":[25],
+ "thorough":[25],
+ "tolerance":0.00001
+}

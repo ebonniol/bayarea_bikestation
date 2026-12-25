@@ -51,3 +51,6 @@ secrets.*
 !/outputs/reports/optimization_*.csv
 !/outputs/reports/optimization_metadata.json
 !/outputs/reports/redistribution_optimization_dashboard.html
+
+!/outputs/reports/optimization_refinement_dashboard.html
+!/outputs/reports/optimization_refinement_metadata.json

@@ -61,7 +61,8 @@ class Model:
             status={0:"optimal",1:"time_limit" if "Time limit" in r.message else "interrupted",
                     2:"infeasible",3:"unbounded",4:"error"}.get(r.status,"unknown")
             x=r.x
-            info.update(solver="HiGHS 1.8.0 / SciPy 1.15.3",status=status,bound=r.mip_dual_bound,gap=r.mip_gap)
+            info.update(solver="HiGHS 1.8.0 / SciPy 1.15.3",status=status,bound=r.mip_dual_bound,gap=r.mip_gap,
+                        nodes=getattr(r,"mip_node_count",None))
         if x is not None:
             x=np.asarray(x)
             ix=np.array(self.dom)!="C"

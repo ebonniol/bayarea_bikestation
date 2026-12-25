@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route selection | Bay Area</title><style>
+*{box-sizing:border-box}body{max-width:1300px;margin:auto;background:#eff3f5;color:#142e40;font:15px/1.48 system-ui;padding:2%}
+header{background:#122f43;color:#fff;padding:22px;border-radius:12px}h1,h2,p{margin:4px 0 10px}h2{font-size:19px}
+section{margin-top:12px;background:white;padding:16px;border-radius:12px;min-width:0;overflow:auto}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{max-width:100%;padding:8px;font:inherit;border-radius:6px}aside{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+article{background:#ecf7f5;flex:1;padding:10px;border-radius:9px;min-width:130px}b{color:#03605c;display:block;font-size:20px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #dfe7ea;padding:6px}td:first-child,th:first-child{text-align:left}
+svg{display:block;width:100%;background:#f7f9fa}svg text{font:13px system-ui;fill:#14344a;paint-order:stroke;stroke:white;stroke-width:3px}
+small{color:#40586b}a{color:#00635a}tr.win{background:#d6f5ee}
+@media(max-width:850px){main{display:block}h1{font-size:24px}}
+</style>
+<header>PHASE 6.1 &nbsp; / &nbsp; BAY AREA BIKE SHARE<h1>Which feasible plan wins?</h1>Precomputed experiments · Illustrative vehicle and depot assumptions · Lower planning score wins</header>
+<section><label>Experiment &nbsp;<select id="case"></select></label><aside id="summary"></aside><div id="status"></div></section>
+<main><section><h2>Selected route order</h2><div id="map"></div><small>North up · labels show vehicle.stop · hover for inventory changes. Straight station links only, including for road matrices. No driving geometry.</small></section>
+<section><h2>Load after each stop</h2><div id="loads"></div><p>First bar is depot departure. The last event unloads any returns. Dashed line marks carrying capacity.</p><div id="vehicles"></div></section></main>
+<section><h2>Planning and independent service evaluation</h2><p>Selected row highlighted. Internal and allocation benchmarks omit route penalties and cannot win. Other rows show native candidates and the selected transfer from another case, if any.</p><div id="plans"></div></section>
+<main><section><h2>Objective vs solver budget</h2><div id="objective"></div></section><section><h2>Remaining gap vs solver budget</h2><div id="gap"></div></section></main>
+<section><h2>Search history before cross-case reuse</h2><div id="history"></div><small>Green is best retained and orange is the joint solver. Labels show seconds allowed per solve. A dash means unavailable. Tolerance indicates a solver stop within its requested gap without proof of a zero gap.</small></section>
+<section><h2>San Francisco · August 25 · hurdle</h2><p>Matched comparisons of selected alternatives. Changes in travel, service and depot loading need not be monotone.</p><div id="sens"></div></section>
+<section><h2>Road versus geodesic · August 25 · hurdle</h2><div id="road"></div><p>Road values use a contemporary OSRM car matrix. Depot access and parking remain unverified.</p>
+© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></section>
+<script>
+const data=__PAYLOAD__, E=id=>document.getElementById(id), colors=["#3159b8","#bb3861","#825122","#087b91"];
+function fmt(v){return v==null?"—":typeof v==="number"?+v.toFixed(3):String(v).replaceAll("&","&amp;").replaceAll("<","&lt;")}
+const pct=v=>v==null?"—":(v*100).toFixed(2)+"%";
+function table(head,rows,win=-1){return '<table><tr>'+head.map(v=>'<th>'+v+'</th>').join("")+'</tr>'+rows.map((r,i)=>'<tr class="'+(i===win?"win":"")+'">'+r.map(v=>'<td>'+fmt(v)+'</td>').join("")+'</tr>').join("")+'</table>'}
+function svg(h,inside){return '<svg viewBox="0 0 500 '+h+'">'+inside+'</svg>'}
+const selector=E("case");
+for(let r of data.best)selector.add(new Option([r.instance,r.city,r.date,r.model,r.travel_source,r.profile,"Q"+r.Q,"fleet "+r.fleet].join(" · "),r.instance));
+function draw(){
+ const r=data.best.find(x=>x.instance===selector.value),p=data.plans.filter(x=>x.instance===r.instance),
+ g=data.stops.filter(x=>x.id===r.id),a=data.stations.filter(x=>x.id===r.id),
+ hist=data.progress.filter(x=>x.instance===r.instance&&x.policy==="joint").sort((x,y)=>x.limit-y.limit);
+ E("summary").innerHTML=Object.entries({"Selected":r.id,"Score":r.score,"Lower bound":r.bound,"Gap":pct(r.gap),"km":r.D,"Depot out":r.S,"Failures avoided":r.avoided}).map(([k,v])=>'<article>'+k+'<b>'+fmt(v)+'</b></article>').join("");
+ E("status").textContent="Validated · "+(r.gap===0?"bound matches within tolerance":r.status)+" · "+(r.reused_from?"rechecked from "+r.reused_from+" · ":"")+"fixed allocation: "+r.diagnostic;
+ let dx=Math.cos(r.depot_lat*Math.PI/180),z=182/Math.max(.001,...a.map(v=>Math.max(Math.abs(v.lat-r.depot_lat),Math.abs(v.lon-r.depot_lon)*dx)));
+ const X=v=>250+(v.lon-r.depot_lon)*dx*z,Y=v=>202-(v.lat-r.depot_lat)*z;
+ let paths="",loads="",summary=[];
+ for(let k of new Set(g.map(v=>v.vehicle))){
+ let t=g.filter(v=>v.vehicle===k).sort((a,b)=>a.seq-b.seq),color=colors[k%4];
+ for(let i=1;i<t.length;i++){
+ let x=X(t[i-1]),y=Y(t[i-1]),u=X(t[i]),v=Y(t[i]);
+ paths+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+color+'" stroke-width="2"/><path transform="translate('+(x*.4+u*.6)+' '+(y*.4+v*.6)+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')" fill="'+color+'" d="M-7 -4L5 0L-7 4Z"/>';
+ }
+ summary.push([k+1,t.length-2,t[0].pickup,t.at(-1).delivery,t.at(-1).cum_km,t.at(-1).cum_minutes]);
+ loads+='<p>Vehicle '+(k+1)+' · capacity '+r.Q+'</p>'+svg(120,'<path stroke="#b54d29" stroke-dasharray="4" d="M12 16H485"/>'+t.map(v=>{let x=16+465*v.seq/(t.length-1),h=v.departure/r.Q*76;return '<rect x="'+(x-5)+'" width="10" y="'+(92-h)+'" height="'+h+'" fill="'+color+'"/><text x="'+x+'" y="'+(91-h)+'" text-anchor="middle">'+v.departure+'</text><text x="'+x+'" y="111" text-anchor="middle">'+v.seq+'</text>'}).join(""));
+ }
+ for(let v of a){let i=g.find(x=>x.node===v.station_id),x=X(v),y=Y(v);paths+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(i?colors[i.vehicle%4]:"#94a7ae")+'"><title>'+fmt(v.name)+' '+v.initial+' → '+v.final+'</title></circle>'+(i?'<text x="'+(x+6)+'" y="'+(y-5)+'">'+(i.vehicle+1)+'.'+i.seq+'</text>':"")}
+ E("map").innerHTML=svg(405,paths+'<text x="250" y="202">◆ Depot</text>');
+ E("loads").innerHTML=loads||"No vehicle used";
+ E("vehicles").innerHTML=table(["Vehicle","Stops","Out","Back","km","min"],summary);
+ E("plans").innerHTML=table(["Method","Status","Score","km","Handled","Depot out","Plan failures","Eval failures","Avoided"],p.map(x=>[x.method,x.status,x.score,x.D,x.H,x.S,x.planning_loss,x.failures,x.avoided]),p.findIndex(x=>x.selected));
+ for(let name of ["objective","gap"]){
+ let keys=name==="gap"?["gap_system","gap"]:["score","objective"],max=Math.max(.001,...hist.flatMap(x=>keys.map(k=>x[k]||0)));
+ E(name).innerHTML=svg(175,hist.map((x,i)=>{let l=245+(i-(hist.length-1)/2)*120;return keys.map((k,j)=>{if(x[k]==null)return "";let h=x[k]/max*111;return '<rect x="'+(l-50+51*j)+'" y="'+(135-h)+'" width="48" height="'+h+'" fill="'+(j?"#b54a21":"#087468")+'"/><text x="'+(l-26+51*j)+'" y="'+(130-h)+'" text-anchor="middle">'+(name==="gap"?pct(x[k]):fmt(x[k]))+'</text>'}).join("")+'<text x="'+l+'" y="159" text-anchor="middle">'+x.limit+' s</text>'}).join(""));
+ }
+ E("history").innerHTML=table(["Budget","Status","Actual s","Incumbent","Best","Bound","Best gap","Target"],hist.map(x=>[x.limit,x.status,x.seconds,x.objective,x.score,x.bound_system,pct(x.gap_system),pct(x.target)]));
+}
+selector.onchange=draw;draw();
+E("sens").innerHTML=table(["Case","Capacity","Available","Used","Stock","Loaded","km","Failures","Score","Gap"],["27","25","capacity16","capacity20","26","fleet3","fleet4","30","31"].map(i=>{let x=data.best.find(v=>v.instance===i);return [i+" "+x.profile,x.Q,x.fleet,x.used,x.stock,x.S,x.D,x.failures,x.score,pct(x.gap)]}));
+E("road").innerHTML=table(["City","Geo km","Road km","Geo min","Road min","Same order","Δ failures","Δ load"],data.roads.map(r=>[r.city,r.geo_D,r.road_D,r.geo_minutes,r.road_minutes,r.same_order,r.change_failures,r.change_S]));
+</script></html>
