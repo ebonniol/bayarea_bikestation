@@ -1,0 +1,6 @@
+period,reason,station_days,silent_hours,idle_days,opening_mismatches,max_age_s,polls,empty_polls,full_polls
+test,missing_or_stale,70,70,0,,898,93240,598,361
+test,valid,4270,0,42,239,59,6141030,51985,27144
+validation,clock,70,70,1,2,59,96600,117,98
+validation,missing_or_stale,4,75,0,,183238,1227,67,0
+validation,valid,12596,293,189,508,59,18105520,174796,97737

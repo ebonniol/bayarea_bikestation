@@ -1,0 +1,8 @@
+model,method,policy,day_hours,negative_share,max_mean_gap,mean_requested_net,mean_served_net
+hurdle,arrivals,initial,1464,0.16734973,21.806644,10.835621,-25.575533
+hurdle,departures,initial,1464,0.46721311,69.684516,10.835621,11.396032
+hurdle,mc,initial,1464,0.24454619,33.390625,2.885502,-13.485528
+observed,replay,initial,1464,0.16461749,44,0.081967213,-18.721311
+poisson_history,arrivals,initial,1464,0.15846995,24.974993,4.2131364,-32.241139
+poisson_history,departures,initial,1464,0.44125683,75.082252,4.2131364,9.2410014
+poisson_history,mc,initial,1464,0.2494877,38.023438,2.321209,-12.246158

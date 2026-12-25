@@ -1,4 +1,4 @@
-"""Read-only output checks. Default scope includes local Phase 1–4.1 deliverables."""
+"""Read-only output checks. Default scope includes local Phase 1–5 deliverables."""
 import argparse
 import ast
 import json
@@ -26,9 +26,22 @@ forecast_ablation.csv forecast_folds.csv forecast_cities.csv forecast_stations.c
 forecast_groups.csv forecast_sensitivity.csv forecast_uncertainty.csv forecast_zeros.csv
 forecast_importance.csv forecast_dependence.csv forecast_operations.csv
 forecast_operational_readiness.md""".split()
+REPORTS += """inventory_simulation_dashboard.html inventory_simulation_report.md
+inventory_simulation_dictionary.md inventory_scenario_config.md inventory_run_metadata.json
+redistribution_example.csv""".split()
+REPORTS += ["inventory_"+name+".csv" for name in
+            "accounting city_metrics convergence coverage date_metrics draws model_comparison redistribution scenario_comparison scenario_coverage station_metrics thresholds".split()]
+INVENTORY = """accounting city_inventory_balance convergence deterministic_inventory
+draw_diagnostics example_paths inventory_inputs inventory_targets inventory_validation
+opening_audit opening_inventory_candidates residual_dates scenario_coverage
+stochastic_inventory_summary transit_proxy""".split()
 
 
 def inventory():
+    yield ROOT / "config/inventory.json"
+    for name in INVENTORY:
+        for suffix in (".parquet","_preview.csv"):
+            yield OUT / "inventory" / (name+suffix)
     for name in ("hurdle","poisson_history","hourly_errors","station_days"):
         yield OUT / "handoff" / (name + ".parquet")
     for name in ("validation","test","uncertainty","actuals","operational_example",

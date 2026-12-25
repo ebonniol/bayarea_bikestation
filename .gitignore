@@ -39,3 +39,7 @@ secrets.*
 *.tmp
 /phase4_review.zip
 /phase*_review*.zip
+!/outputs/reports/inventory_*.csv
+!/outputs/reports/redistribution_example.csv
+!/outputs/reports/inventory_run_metadata.json
+!/outputs/reports/inventory_simulation_dashboard.html

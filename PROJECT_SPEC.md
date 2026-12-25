@@ -269,3 +269,15 @@ The original scope above records the initial proposal and Phase 1 stopping point
 - Future simulation must track trips in transit and explicitly account for boundary or external inventory. Evaluate cities separately initially. No approval for simulation, optimization, additional models, weather scenarios or corrections follows from this addendum.
 
 See [operational readiness](outputs/reports/forecast_operational_readiness.md) for definitions, limitations and the reproducible handoff.
+
+## Phase 5 methodology addendum · 2026-12-25
+
+The owner approved an inventory simulation and opening-stock requirements study using the existing midnight forecasts. The Phase 4 model decision, chronological splits, archived predictions and original project scope remain in place.
+
+- Use fresh historical midnight inventory within registered capacity. Do not fill missing starts from later observations. Exclude clock-transition days from standard 24-label runs. Keep alternative openings, capacity changes, closures and latent requests explicitly hypothetical.
+- Compare fractional demand in both event orders, timestamp-ordered replay and integer simulations. Sample whole earlier validation dates jointly across stations and endpoints using each model's own residuals. Use no test errors to generate test demand. Report clipping, rounding, dependence and sampling limitations.
+- Reuse July–August 2015 for operational evaluation. Compare with usable next-hour boundaries without assimilating observed stock. Historical endpoint completions cannot establish true losses. Treat unexplained inventory movement and any implied negative transit balance as unresolved.
+- Enumerate integer starts under common draws. Retain the complete service trade-off curve, feasible sets and infeasible cases. Compare opening stock to station targets and illustrative city-conserving assignments. Thresholds, target tie breaks and stress levels are assumptions for evaluation.
+- Use instantaneous midnight changes only as benchmarks. Do not imply overnight execution. Aggregate city stock bounds ignore route feasibility and are exact only for complete cities with feasible contiguous station intervals. No operator routing, depot, fleet, cost, weather, linked-trip model or final application work is approved here.
+
+See the [simulation report](outputs/reports/inventory_simulation_report.md), [dictionary](outputs/reports/inventory_simulation_dictionary.md) and [scenario configuration](config/inventory.json). Run `python src/05_run_inventory_pipeline.py --smoke` for the isolated small case or omit the flag for the full historical evaluation. Run `python tests/test_inventory.py` and `python src/check_file_accessibility.py` after publication. Review service targets, residual stability, snapshot and capacity quality, vehicle timing, internal stock limits and physical bicycle accounting before authorizing a subsequent phase.

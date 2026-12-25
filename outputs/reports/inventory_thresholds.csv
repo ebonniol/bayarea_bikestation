@@ -1,0 +1,7 @@
+model,rental_threshold,return_threshold,station_days,infeasible,no_move,intervention,required_in,required_out,supply
+hurdle,0.9,0.9,4270,1156,2507,607,1353,795,13644
+hurdle,0.95,0.95,4270,1391,2284,595,1109,591,11659
+hurdle,0.99,0.99,4270,1747,1876,647,1230,485,8650
+poisson_history,0.9,0.9,4270,1187,2516,567,1259,723,13701
+poisson_history,0.95,0.95,4270,1419,2307,544,996,564,11740
+poisson_history,0.99,0.99,4270,1748,1902,620,1229,446,8734

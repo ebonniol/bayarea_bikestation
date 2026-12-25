@@ -1,0 +1,11 @@
+model,city,city_days,exact_days,infeasible,required_in,required_out,extra_supply,external_in,external_out,transfers,unmet_in,unmet_out,outside_set
+hurdle,Mountain View,61,61,0,67,36,1617,0,0,81,0,0,0
+hurdle,Palo Alto,61,61,0,6,5,1571,0,0,10,0,0,0
+hurdle,Redwood City,61,61,0,7,0,2644,0,0,7,0,0,0
+hurdle,San Francisco,61,0,1156,1237,662,1939,,,3604,57,0,1173
+hurdle,San Jose,61,61,0,36,92,5078,0,0,104,0,0,0
+poisson_history,Mountain View,61,61,0,49,29,1677,0,0,63,0,0,0
+poisson_history,Palo Alto,61,61,0,4,5,1594,0,0,8,0,0,0
+poisson_history,Redwood City,61,61,0,2,0,2644,0,0,2,0,0,0
+poisson_history,San Francisco,61,0,1187,1169,601,1912,,,3880,14,0,1196
+poisson_history,San Jose,61,61,0,35,88,5151,0,0,100,0,0,0

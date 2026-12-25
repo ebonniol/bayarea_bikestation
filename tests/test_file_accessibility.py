@@ -15,6 +15,14 @@ publish = runpy.run_path(str(ROOT / "src/02_run_cleaning_pipeline.py"))["publish
 
 
 class PublicationTest(unittest.TestCase):
+    def test_inventory_formats(self):
+        from check_file_accessibility import INVENTORY, REPORTS
+        paths = [OUT / "inventory" / (table+ext) for table in INVENTORY
+                 for ext in (".parquet","_preview.csv")]
+        paths += [OUT / "reports" / name for name in REPORTS
+                  if name.startswith(("inventory_","redistribution_"))]
+        validate(paths)
+
     def test_private_stage(self):
         target = OUT / f"{uuid4().hex}.md"
         with tempfile.TemporaryDirectory(dir=OUT) as folder:
