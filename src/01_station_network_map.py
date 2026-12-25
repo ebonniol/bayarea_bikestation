@@ -169,6 +169,8 @@ def main():
     m.save(str(path))
     if path.read_text(encoding="utf-8").count("L.marker(") != len(rows):
         raise ValueError("Rendered station count differs from source")
+    from check_file_accessibility import validate
+    validate([path])
     print(path)
 
 

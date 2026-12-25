@@ -190,4 +190,6 @@ destination.parent.mkdir(exist_ok=True)
 destination.write_text("\n\n".join(report), encoding="utf-8")
 db.close()
 scratch.cleanup()
+from check_file_accessibility import validate
+validate([destination])
 print(destination)

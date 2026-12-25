@@ -17,6 +17,10 @@ secrets.*
 /outputs/reports/*
 !/outputs/reports/*.md
 !/outputs/reports/station_network_map.html
+!/outputs/reports/eda_dashboard.html
+!/outputs/reports/station_demand_map.html
+!/outputs/reports/station_inventory_map.html
+!/outputs/reports/origin_destination_map.html
 *.csv
 *.parquet
 *.duckdb*

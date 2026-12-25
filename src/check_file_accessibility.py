@@ -1,0 +1,136 @@
+"""Read-only output checks. Default scope includes local Phase 1–3 deliverables."""
+import argparse
+import ast
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from html.parser import HTMLParser
+
+import duckdb
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "outputs"
+TABLES = {
+    "hourly_station_status": 1208880, "station_hour": 1208880,
+    "hourly_trip_flows": 397595, "stations_clean": 70,
+    "trips_clean": 669959, "weather_clean": 3665,
+}
+REPORTS = """data_audit.md station_network_map.html data_cleaning_report.md
+data_dictionary.md eda_dashboard.html exploratory_data_analysis.md
+station_demand_map.html station_inventory_map.html origin_destination_map.html""".split()
+
+
+def inventory():
+    yield from (OUT / "reports" / name for name in REPORTS)
+    yield from (OUT / "processed" / (name + ".parquet") for name in TABLES)
+    yield OUT / "processed/station_weather_crosswalk.csv"
+    for folder in (OUT, ROOT / "src", ROOT / "tests", ROOT / "notebooks"):
+        for path in folder.rglob("*"):
+            if "__pycache__" not in path.parts and path.name != ".gitkeep" and path.is_file():
+                yield path
+    yield from ROOT.glob("*.md")
+
+
+def inheritance(paths):
+    """Catch sandbox-only files even when their creator can read them."""
+    if os.name != "nt":
+        return set()
+    command = """
+    $ErrorActionPreference='Stop'
+    $paths=ConvertFrom-Json -InputObject ([Console]::In.ReadToEnd())
+    for ($i=0; $i -lt $paths.Count; $i++) {
+        $acl=Get-Acl -LiteralPath $paths[$i]
+        if ($acl.AreAccessRulesProtected -or !($acl.Access.IsInherited -contains $true)) {
+            Write-Output $i
+        }
+    }"""
+    result = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+        input=json.dumps([str(p) for p in paths]), capture_output=True, text=True
+    )
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip())
+    return {paths[int(i)] for i in result.stdout.split()}
+
+
+def inspect(path, db, preview):
+    ext = path.suffix.lower()
+    with path.open("rb") as stream:
+        prefix = stream.read(2)
+        if not prefix:
+            raise ValueError("empty file")
+    if ext in (".parquet", ".csv"):
+        parquet = ext == ".parquet"
+        rel = (db.read_parquet(str(path)) if parquet else
+               db.read_csv(str(path), header=True, sample_size=2048))
+        schema = list(zip(rel.columns, map(str, rel.types)))
+        sample = rel.limit(3).fetchall()
+        if not schema or not sample:
+            raise ValueError("missing columns or data")
+        if preview:
+            print(schema, sample, sep="\n")
+        count = "sample only"
+        if parquet or path.name == "station_weather_crosswalk.csv":
+            count = rel.aggregate("count(*)").fetchone()[0]
+            expected = TABLES.get(path.stem) if parquet else 70
+            if expected and count != expected:
+                raise ValueError(f"{count} rows, expected {expected}")
+        return f"{count} rows, {len(schema)} columns, {len(sample)} sampled"
+    if ext not in (".md", ".html", ".py", ".json", ".ipynb"):
+        return "format unsupported by validator, byte access only"
+    encoding = "utf-16" if prefix in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
+    text = path.read_text(encoding=encoding)
+    if not text.strip():
+        raise ValueError("blank document")
+    if ext == ".py":
+        ast.parse(text, filename=str(path))
+    elif ext in (".json", ".ipynb"):
+        obj = json.loads(text)
+        if ext == ".ipynb" and not (isinstance(obj, dict) and "nbformat" in obj
+                                    and isinstance(obj.get("cells"), list)):
+            raise ValueError("invalid notebook structure")
+    elif ext == ".html":
+        parser = HTMLParser()
+        parser.feed(text)
+        parser.close()
+        if any(tag not in text.lower() for tag in ("<html", "</html>")):
+            raise ValueError("incomplete HTML")
+    return "readable"
+
+
+def validate(paths, preview=False):
+    paths = sorted({Path(p).absolute() for p in paths})
+    failures = []
+    with duckdb.connect() as db:
+        for path in paths:
+            try:
+                status = inspect(path, db, preview)
+                print("OK", path.relative_to(ROOT) if path.is_relative_to(ROOT) else path, status)
+            except Exception as exc:
+                category = ("locked" if getattr(exc, "winerror", None) in (32, 33)
+                            else "permission" if isinstance(exc, PermissionError)
+                            else "missing" if isinstance(exc, FileNotFoundError)
+                            else "reader or format")
+                failures.append(f"{category}: {path}: {exc}")
+    outputs = {p for p in paths if p.is_relative_to(OUT) and p.exists()}
+    if outputs:
+        for p in inheritance(sorted(outputs | {p.parent for p in outputs} | {OUT})):
+            failures.append(f"permission risk: {p}: missing inheritance, check normal user access")
+    if failures:
+        raise RuntimeError("\n".join(failures))
+    user = subprocess.check_output(["whoami"], text=True).strip() if os.name == "nt" else "current user"
+    print(f"Checked {len(paths)} files as {user}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paths", type=Path, nargs="*")
+    parser.add_argument("--preview", action="store_true", help="Print schemas and three sample rows")
+    args = parser.parse_args()
+    try:
+        validate(args.paths or inventory(), args.preview)
+    except Exception as error:
+        print(error, file=sys.stderr)
+        sys.exit(1)

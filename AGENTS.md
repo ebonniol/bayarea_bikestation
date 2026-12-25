@@ -16,4 +16,13 @@ Read PROJECT_SPEC.md first. Implement only the explicitly authorized phase. Phas
 - Do not push changes to GitHub without my instruction.
 - Never commit raw datasets, credentials, or unnecessarily large generated files.
 
+## Windows file accessibility and output validation
+
+These rules apply to every phase.
+
+- Ensure the normal Windows user can read and modify project outputs. Preserve destination directory permission inheritance. Create a fresh sibling in the destination and atomically replace the final file after closing it. Never move files directly out of private temporary directories into published outputs.
+- Close file handles and database connections on success and failure. Investigate access denials and locks before continuing. Preserve existing bytes and verify hashes when repairing permissions. Limit repairs to affected paths. Avoid unnecessary elevation, broad grants and changes to system security.
+- Call check_file_accessibility.validate with required output paths at stage completion. Update the default inventory for new required deliverables. Before handoff run python src/check_file_accessibility.py on the complete local workspace, preferably as the normal Windows user. Verify normal-user access independently when running under a sandbox identity.
+- Resolve failures before reporting success. Use format-specific readers and bounded samples. A text editor rejecting binary Parquet does not establish an access failure. Check DuckDB schema, row count and sample records. Validate notebooks as JSON without executing them.
+
 
