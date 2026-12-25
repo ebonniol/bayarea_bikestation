@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bay Area · Redistribution lab</title>
+<style>
+*{box-sizing:border-box}body{max-width:1340px;margin:auto;padding:2%;background:#eef3f6;color:#153046;font:15px/1.5 system-ui}
+header{background:#12304a;color:white;padding:22px;border-radius:12px}h1,h2,p{margin:5px 0 12px}h2{font-size:18px}h1{font-size:28px}
+section,nav{background:white;border-radius:12px;padding:17px;margin-top:12px;min-width:0;overflow:auto}
+nav,aside{display:flex;flex-wrap:wrap;gap:12px}select{font:inherit;padding:5px;display:block;border:1px solid #91a9b5;border-radius:5px}
+label,small{color:#4b6170;font-size:13px}main{display:grid;grid-template-columns:55% 45%;gap:10px;width:99%}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #dfe7ea;padding:7px}td:first-child,th:first-child{text-align:left}
+svg{display:block;width:100%;background:#f5f8fa}svg text{font:13px system-ui;fill:#16344b;paint-order:stroke;stroke:white;stroke-width:3px}
+strong{font-size:20px;display:block;color:#03665f}article{padding:10px;background:#f0f7f6;border-radius:8px;flex:auto}tr.on{background:#dff4e9}
+button{cursor:pointer;background:white;border:1px solid #99b4bf;padding:6px;border-radius:4px}#warn{color:#914014}
+@media(max-width:850px){main{display:block;width:100%}nav{gap:6px}select{max-width:100%}}
+</style>
+<header>PHASE 06 &nbsp; / &nbsp; BAY AREA BIKE SHARE<h1>Redistribution lab</h1>Precomputed midnight benchmarks · Independent demand draws · No live routing</header>
+<nav id="filters"></nav>
+<section><aside id="stats"></aside><p id="warn"></p></section>
+<main><section><h2>Station geography · north up</h2><div id="map"></div>
+<p>◆ Hypothetical depot · <b style="color:#b84316">● Pickup</b> · <b style="color:#007867">● Delivery</b> · Gray unchanged. Labels show vehicle.stop. Hover for stocks.</p>
+<small>Straight geodesic links. No road or warehouse access implied. Stations are plotted by longitude and latitude.</small></section>
+<section><h2>Vehicle loads · bikes after each event</h2><div id="load"></div><h2>Independent service comparison</h2><div id="comparison"></div></section></main>
+<section><h2>Stop ledger</h2><div id="ledger"></div></section>
+<section><h2>Planning trade-offs · select a precomputed route</h2><div id="scatter"></div><div id="trade"></div></section>
+<section><h2>All stations · opening stock</h2><div id="all"></div></section>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id),fmt=x=>x==null?"—":typeof x==="number"?+x.toFixed(3):x,
+esc=x=>String(fmt(x)).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"),
+fields=["city","date","model","profile","policy","vehicle"],colors=["#244db0","#bd3a73","#835219","#087b91"];
+el("filters").innerHTML=fields.map((k,i)=>'<label>'+["City","Date","Forecast","Objective / constraints","Solution","Vehicle"][i]+'<select id="'+k+'"></select></label>').join("");
+const val=k=>el(k).value;
+function choices(k,list,pref){
+ const old=val(k);el(k).innerHTML=[...new Set(list)].map(v=>'<option>'+esc(v)+'</option>').join("");
+ if(list.includes(old))el(k).value=old;else if(list.includes(pref))el(k).value=pref;
+}
+function table(cols,rows){return '<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table>'}
+function svg(w,h,inner){return '<svg viewBox="0 0 '+w+' '+h+'">'+inner+'</svg>'}
+function draw(){
+ let a=data.results;
+ for(let k of fields.slice(0,4)){choices(k,a.map(r=>r[k]),k==="city"?"San Francisco":k==="profile"?"base":"");a=a.filter(r=>r[k]===val(k))}
+ choices("policy",a.map(r=>r.policy),"greedy");
+ let r=a.find(x=>x.policy===val("policy")),s=data.stations.filter(x=>x.id===r.id),all=data.stops.filter(x=>x.id===r.id);
+ choices("vehicle",["All",...all.map(x=>String(x.vehicle+1))],"All");
+ let stops=all.filter(x=>val("vehicle")==="All"||x.vehicle+1==val("vehicle"));
+ el("stats").innerHTML=Object.entries({"Expected failures":r.failures,"km":r.D,"Minutes":r.minutes,"Vehicles":r.used,"Handled":r.H,"Depot out / back":fmt(r.S)+" / "+fmt(r.depot_returns),"Depot stock":r.stock+" → "+r.depot_end,"Balance error":r.balance_error,"Plan score":r.score}).map(([k,v])=>'<article>'+k+'<strong>'+esc(v)+'</strong></article>').join("");
+ el("warn").textContent="Validated · "+r.status+" · "+r.infeasible+" hard-target infeasible stations · "+r.unstable+" unstable. "+(r.D==null?"Unrouted policy. Score excludes travel and loading. ":"")+data.solves.filter(x=>x.instance===r.instance&&!x.incumbent).map(x=>x.policy+" unavailable ("+x.status+")").join(" ");
+ let pts=[...s,{lat:r.depot_lat,lon:r.depot_lon,station_id:0,name:"Depot",initial:r.stock,final:r.depot_end}];
+ let dx=Math.cos(r.depot_lat*Math.PI/180),scale=190/Math.max(.001,...pts.map(p=>Math.max(Math.abs(p.lat-r.depot_lat),Math.abs(p.lon-r.depot_lon)*dx))),
+ X=p=>260+(p.lon-r.depot_lon)*scale*dx,Y=p=>225-(p.lat-r.depot_lat)*scale;
+ let map="",load="",vs=[...new Set(stops.map(p=>p.vehicle))];
+ for(let k of vs){
+ let g=stops.filter(x=>x.vehicle===k).sort((a,b)=>a.seq-b.seq),color=colors[k%4];
+ for(let i=1;i<g.length;i++){
+ let p=g[i-1],q=g[i],x=X(p),y=Y(p),u=X(q),v=Y(q);
+ map+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+color+'" stroke-width="2"/><path transform="translate('+(x*.4+u*.6)+' '+(y*.4+v*.6)+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')" fill="'+color+'" d="M-7 -4L5 0L-7 4Z"/>';
+ }
+ load+='<p>Vehicle '+(k+1)+' · loads '+g[0].pickup+' · returns '+g.at(-1).delivery+' · capacity '+r.Q+'</p>'+svg(420,135,
+ '<path stroke="#b54d29" stroke-dasharray="4" d="M12 14H410"/>'+g.map(p=>{let x=15+385*p.seq/(g.length-1),h=p.departure/r.Q*88;return '<rect x="'+(x-5)+'" width="10" y="'+(102-h)+'" height="'+h+'" fill="'+color+'"/><text x="'+x+'" y="'+(100-h)+'" text-anchor="middle">'+p.departure+'</text><text x="'+x+'" y="122" text-anchor="middle">'+p.seq+'</text>'}).join(""));
+ }
+ for(let p of pts){let x=X(p),y=Y(p),event=stops.find(e=>e.node===p.station_id),d=p.final-p.initial;
+ map+='<circle cx="'+x+'" cy="'+y+'" r="'+(d?6:4)+'" fill="'+(!p.station_id?"#12263a":d>0?"#007867":d<0?"#b84316":"#8ca1ac")+'"><title>'+esc(p.name)+' '+p.initial+' → '+p.final+'</title></circle><text x="'+(x+6)+'" y="'+(y-5)+'">'+(!p.station_id?"◆":event?(event.vehicle+1)+"."+event.seq:"")+'</text>'}
+ el("map").innerHTML=svg(520,450,map);
+ el("load").innerHTML=load||(r.D==null?"No routing assigned":"No vehicle used");
+ el("comparison").innerHTML=table(["Policy","Miss rentals","Miss returns","Avoided","Gap"],a.map(x=>[x.policy,x.rental_failures,x.return_failures,x.avoided,x.gap]));
+ el("ledger").innerHTML=table(["Vehicle","Stop","Location","In","Pickup","Deliver","Out","km","Trip min","Service min","Elapsed"],stops.map(x=>[x.vehicle+1,x.seq,x.name,x.arrival,x.pickup,x.delivery,x.departure,x.km,x.travel,x.service,x.cum_minutes]));
+ el("all").innerHTML=table(["Station","ID","Start","End","Change","Capacity","Hard set"],s.map(x=>[x.name,x.station_id,x.initial,x.final,x.final-x.initial,x.capacity,x.feasible?"Yes":"Empty"]));
+ let t=data.results.filter(x=>x.city===r.city&&x.date===r.date&&x.model===r.model&&x.D!=null);
+ el("scatter").innerHTML=svg(900,185,["D","S"].map((k,i)=>{let mx=Math.max(1,...t.map(x=>x[k])),my=Math.max(.01,...t.map(x=>x.planning_loss));return '<text x="'+(30+450*i)+'" y="18">Failures vs '+(i?"depot loading":"km")+' · max '+fmt(my)+' / '+fmt(mx)+'</text><path d="M'+(30+i*450)+' 28v130h390" fill="none" stroke="#718a99"/>'+t.map(x=>'<circle cx="'+(30+450*i+385*x[k]/mx)+'" cy="'+(158-120*x.planning_loss/my)+'" r="'+(r.id===x.id?7:4)+'" fill="'+(r.id===x.id?"#b84316":"#007867")+'"><title>'+x.id+' '+x.profile+' '+fmt(x.planning_loss)+'</title></circle>').join("")}).join(""));
+ el("trade").innerHTML=table(["Profile","Policy","Fleet","km","Depot out","Plan failures","Eval failures","Seconds","Gap","Status","Observed frontier"],t.map(x=>[x.profile,x.policy,x.fleet,x.D,x.S,x.planning_loss,x.failures,x.seconds,x.gap,x.status,x.observed_nondominated]));
+ el("trade").querySelectorAll("tbody tr").forEach((tr,i)=>{tr.style.cursor="pointer";if(t[i].id===r.id)tr.className="on";tr.onclick=()=>{el("profile").value=t[i].profile;draw();el("policy").value=t[i].policy;draw();window.scrollTo(0,0)}})
+}
+fields.forEach(k=>el(k).onchange=draw);draw();
+</script></html>

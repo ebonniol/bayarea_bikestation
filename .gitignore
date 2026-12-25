@@ -46,3 +46,8 @@ secrets.*
 
 !/outputs/reports/inventory_refinement_metadata.json
 !/outputs/reports/inventory_optimization_readiness.html
+
+*.lic
+!/outputs/reports/optimization_*.csv
+!/outputs/reports/optimization_metadata.json
+!/outputs/reports/redistribution_optimization_dashboard.html

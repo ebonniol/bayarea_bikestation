@@ -1,0 +1,277 @@
+{
+  "config": {
+    "dates": [
+      "2015-08-25",
+      "2015-07-04"
+    ],
+    "cities": [
+      "Redwood City",
+      "Palo Alto",
+      "Mountain View",
+      "San Jose",
+      "San Francisco"
+    ],
+    "models": [
+      "hurdle",
+      "poisson_history"
+    ],
+    "scenario": "baseline",
+    "fleet": 2,
+    "Q": 12,
+    "km": 28,
+    "minutes": 150,
+    "speed": 20,
+    "factor": 1,
+    "stop": 3,
+    "pickup": 0.5,
+    "delivery": 0.5,
+    "load": 0.4,
+    "unload": 0.4,
+    "depot": "centroid",
+    "coordinates": {},
+    "stock": 6,
+    "storage": 40,
+    "weights": {
+      "D": 0.3,
+      "R": 1,
+      "T": 1,
+      "H": 0.15,
+      "P": 0.1,
+      "S": 0.25
+    },
+    "references": {
+      "D": 10,
+      "R": 10,
+      "T": 10,
+      "H": 20,
+      "P": 1,
+      "S": 6
+    },
+    "solver": "auto",
+    "seconds": 4,
+    "gap": 0,
+    "seed": 610,
+    "distance": "geodesic",
+    "road_file": null,
+    "output": "outputs/optimization",
+    "budget": null,
+    "experiments": {
+      "single": {
+        "fleet": 1
+      },
+      "small": {
+        "Q": 5
+      },
+      "short": {
+        "km": 4
+      },
+      "brief": {
+        "minutes": 25
+      },
+      "zero": {
+        "stock": 0
+      },
+      "load_first": {
+        "weights": {
+          "S": 2
+        }
+      },
+      "distance": {
+        "weights": {
+          "D": 2
+        }
+      },
+      "service": {
+        "weights": {
+          "D": 0.01,
+          "H": 0.01,
+          "S": 0.01
+        }
+      },
+      "epsilon": {
+        "budget": 4,
+        "weights": {
+          "D": 0,
+          "H": 0,
+          "P": 0,
+          "S": 0
+        }
+      }
+    }
+  },
+  "smoke": false,
+  "seconds": 94.23761420001392,
+  "tables": {
+    "optimization_evaluation": {
+      "rows": 214,
+      "bytes": 2882,
+      "fields": {
+        "id": "VARCHAR",
+        "rental_failures": "DOUBLE",
+        "return_failures": "DOUBLE",
+        "failures": "DOUBLE",
+        "rental_rate": "DOUBLE",
+        "return_rate": "DOUBLE"
+      }
+    },
+    "optimization_exclusions": {
+      "rows": 140,
+      "bytes": 1420,
+      "fields": {
+        "day": "TIMESTAMP",
+        "city": "VARCHAR",
+        "station_id": "INTEGER",
+        "model": "VARCHAR",
+        "reason": "VARCHAR"
+      }
+    },
+    "optimization_instances": {
+      "rows": 38,
+      "bytes": 5009,
+      "fields": {
+        "instance": "BIGINT",
+        "city": "VARCHAR",
+        "date": "VARCHAR",
+        "model": "VARCHAR",
+        "profile": "VARCHAR",
+        "scenario": "VARCHAR",
+        "matrix": "VARCHAR",
+        "depot_lat": "DOUBLE",
+        "depot_lon": "DOUBLE",
+        "stations": "BIGINT",
+        "infeasible": "BIGINT",
+        "unstable": "BIGINT",
+        "fleet": "BIGINT",
+        "Q": "BIGINT",
+        "km": "BIGINT",
+        "minutes": "BIGINT",
+        "stock": "BIGINT",
+        "budget": "DOUBLE",
+        "weights": "VARCHAR"
+      }
+    },
+    "optimization_results": {
+      "rows": 214,
+      "bytes": 14283,
+      "fields": {
+        "instance": "BIGINT",
+        "city": "VARCHAR",
+        "date": "VARCHAR",
+        "model": "VARCHAR",
+        "profile": "VARCHAR",
+        "scenario": "VARCHAR",
+        "id": "VARCHAR",
+        "policy": "VARCHAR",
+        "R": "DOUBLE",
+        "T": "DOUBLE",
+        "P": "DOUBLE",
+        "H": "BIGINT",
+        "norm_R": "DOUBLE",
+        "norm_T": "DOUBLE",
+        "norm_P": "DOUBLE",
+        "norm_H": "DOUBLE",
+        "score": "DOUBLE",
+        "station_pickups": "BIGINT",
+        "station_deliveries": "BIGINT",
+        "station_start": "BIGINT",
+        "station_end": "BIGINT",
+        "depot_end": "BIGINT",
+        "net_usage": "BIGINT",
+        "depot_returns": "DOUBLE",
+        "used": "DOUBLE",
+        "changed": "BIGINT",
+        "minutes": "DOUBLE",
+        "validated": "BOOLEAN",
+        "seconds": "DOUBLE",
+        "gap": "DOUBLE",
+        "status": "VARCHAR",
+        "D": "DOUBLE",
+        "S": "DOUBLE",
+        "norm_D": "DOUBLE",
+        "norm_S": "DOUBLE"
+      }
+    },
+    "optimization_route_stops": {
+      "rows": 405,
+      "bytes": 16184,
+      "fields": {
+        "id": "VARCHAR",
+        "vehicle": "BIGINT",
+        "seq": "BIGINT",
+        "previous": "DOUBLE",
+        "node": "BIGINT",
+        "name": "VARCHAR",
+        "lat": "DOUBLE",
+        "lon": "DOUBLE",
+        "km": "DOUBLE",
+        "travel": "DOUBLE",
+        "arrival": "BIGINT",
+        "pickup": "BIGINT",
+        "delivery": "BIGINT",
+        "departure": "BIGINT",
+        "initial": "DOUBLE",
+        "final": "DOUBLE",
+        "service": "DOUBLE",
+        "cum_km": "DOUBLE",
+        "cum_minutes": "DOUBLE"
+      }
+    },
+    "optimization_routes": {
+      "rows": 46,
+      "bytes": 2401,
+      "fields": {
+        "id": "VARCHAR",
+        "vehicle": "BIGINT",
+        "km": "DOUBLE",
+        "minutes": "DOUBLE",
+        "start_load": "BIGINT",
+        "returned": "BIGINT",
+        "stops": "BIGINT",
+        "peak": "BIGINT"
+      }
+    },
+    "optimization_solver_benchmarks": {
+      "rows": 114,
+      "bytes": 6547,
+      "fields": {
+        "instance": "BIGINT",
+        "city": "VARCHAR",
+        "date": "VARCHAR",
+        "model": "VARCHAR",
+        "profile": "VARCHAR",
+        "scenario": "VARCHAR",
+        "id": "VARCHAR",
+        "policy": "VARCHAR",
+        "variables": "BIGINT",
+        "constraints": "BIGINT",
+        "binary": "BIGINT",
+        "integers": "BIGINT",
+        "fallback": "VARCHAR",
+        "solver": "VARCHAR",
+        "status": "VARCHAR",
+        "bound": "DOUBLE",
+        "gap": "DOUBLE",
+        "seconds": "DOUBLE",
+        "incumbent": "BOOLEAN",
+        "proven": "BOOLEAN",
+        "objective": "DOUBLE"
+      }
+    },
+    "optimization_station_allocations": {
+      "rows": 3963,
+      "bytes": 10629,
+      "fields": {
+        "id": "VARCHAR",
+        "station_id": "BIGINT",
+        "name": "VARCHAR",
+        "lat": "DOUBLE",
+        "lon": "DOUBLE",
+        "initial": "BIGINT",
+        "final": "BIGINT",
+        "capacity": "BIGINT",
+        "feasible": "BOOLEAN",
+        "unresolved": "BOOLEAN"
+      }
+    }
+  }
+}
