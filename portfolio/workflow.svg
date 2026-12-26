@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 250" role="img" aria-label="BAY SHIFT   /   From observation to decision">
+<rect width="1080" height="250" rx="18" fill="#102e3b"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="41" font-size="22" font-weight="600" fill="#82efd1">BAY SHIFT   /   From observation to decision</text>
+<g transform="translate(30,65)">
+<rect width="235" height="154" rx="12" fill="#f3f8fa"/>
+<text x="16" y="32" fill="#087960" font-size="16" font-weight="700">01</text>
+<text x="16" y="65" fill="#102e3b" font-size="20" font-weight="700">Audit</text>
+<text x="16" y="103" font-size="16" fill="#284c59">Trips and telemetry<tspan x="16" dy="24">Eligible station-hours</tspan></text>
+<path d="M243 68l9 9-9 9" stroke="#76eac9" stroke-width="3" fill="none"/></g>
+<g transform="translate(290,65)">
+<rect width="235" height="154" rx="12" fill="#f3f8fa"/>
+<text x="16" y="32" fill="#087960" font-size="16" font-weight="700">02</text>
+<text x="16" y="65" fill="#102e3b" font-size="20" font-weight="700">Forecast</text>
+<text x="16" y="103" font-size="16" fill="#284c59">24 hourly means<tspan x="16" dy="24">Monthly validation</tspan></text>
+<path d="M243 68l9 9-9 9" stroke="#76eac9" stroke-width="3" fill="none"/></g>
+<g transform="translate(550,65)">
+<rect width="235" height="154" rx="12" fill="#f3f8fa"/>
+<text x="16" y="32" fill="#087960" font-size="16" font-weight="700">03</text>
+<text x="16" y="65" fill="#102e3b" font-size="20" font-weight="700">Simulate</text>
+<text x="16" y="103" font-size="16" fill="#284c59">Every opening stock<tspan x="16" dy="24">Expected unmet trips</tspan></text>
+<path d="M243 68l9 9-9 9" stroke="#76eac9" stroke-width="3" fill="none"/></g>
+<g transform="translate(810,65)">
+<rect width="235" height="154" rx="12" fill="#c7fae9"/>
+<text x="16" y="32" fill="#087960" font-size="16" font-weight="700">04</text>
+<text x="16" y="65" fill="#102e3b" font-size="20" font-weight="700">Optimize</text>
+<text x="16" y="103" font-size="16" fill="#284c59">Fleet and stop order<tspan x="16" dy="24">Audit and evaluate</tspan></text>
+</g></g></svg>

@@ -4,10 +4,10 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from threading import BoundedSemaphore
-from typing import Literal
+from .contract import PlanRequest
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import model_validator
 from .data import ROOT, SNAP, DEFAULT, calculate, catalog
 
 api = FastAPI()
@@ -17,29 +17,10 @@ worker = ThreadPoolExecutor(max_workers=1)
 slots = BoundedSemaphore(5)
 
 
-class Request(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
-    city: str
-    date: str
-    model: Literal["hurdle","poisson_history"]
-    travel: Literal["road","geodesic"]
-    mode: Literal["fast","standard","thorough"]
-    min_fleet: int = Field(ge=0, le=4)
-    max_fleet: int = Field(ge=0, le=4)
-    Q: int = Field(ge=1, le=40)
-    stock: int = Field(ge=0, le=40)
-    buffer: int
-    service_target: float = Field(ge=0,le=1)
-    rates: dict[str,float]
-
+class Request(PlanRequest):
     @model_validator(mode="after")
-    def supported(self):
-        if (self.city,self.model,self.date) not in options or self.min_fleet>self.max_fleet:
-            raise ValueError("Select an eligible opening and ordered fleet range")
-        if self.buffer not in (0,10,15) or self.rates.keys()!=DEFAULT["rates"].keys() or any(
-                not 0<=v<=10000 for v in self.rates.values()):
-            raise ValueError("Invalid buffer or rates")
-        return self
+    def validate_plan(self):
+        return self.supported(options, DEFAULT)
 
 
 @api.get("/api/catalog")

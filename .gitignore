@@ -58,3 +58,8 @@ secrets.*
 !/outputs/reports/economic_*.csv
 !/outputs/reports/economic_optimization_metadata.json
 !/outputs/reports/economic_optimization_dashboard.html
+
+# Phase 10 local builds and scratch files
+/dist/
+/git
+/e 1 and Phase 2*

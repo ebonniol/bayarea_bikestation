@@ -38,6 +38,22 @@ stochastic_inventory_summary transit_proxy""".split()
 
 
 def inventory():
+    for name in ("README.md", "phase10_review.zip", "dist/bay-shift.zip",
+                 "outputs/reports/final_validation_report.md", "src/build_release.py",
+                 "app/backend/production.py", "app/backend/job.py", "app/backend/contract.py",
+                 "deploy/requirements.txt", "deploy/Dockerfile", "deploy/render.yaml",
+                 "tests/check_guards.py", "tests/check_public_files.py", "tests/check_release.py"):
+        yield ROOT / name
+    for name in ("technical_report", "mathematical_formulation", "reproducibility",
+                 "deployment_guide", "limitations_and_future_work"):
+        yield ROOT / "docs" / (name+".md")
+    for name in ("README.md", "architecture.svg", "workflow.svg", "fleet.svg",
+                 "desktop.png", "mobile.png", "service.png", "routes.png", "inventory.png"):
+        yield ROOT / "portfolio" / name
+    release = ROOT / "dist/bay-shift"
+    yield release / "manifest.json"
+    for item in json.loads((release / "manifest.json").read_bytes()):
+        yield release / item
     yield ROOT / "phase9_1_review.zip"
     for name in ("ux_report.md", "user_guide.md", "validation_report.md", "desktop.png", "mobile.png"):
         yield OUT / "reports" / ("phase9_1_" + name)
@@ -172,7 +188,12 @@ def inspect(path, db, preview):
             if expected and count != expected:
                 raise ValueError(f"{count} rows, expected {expected}")
         return f"{count} rows, {len(schema)} columns, {len(sample)} sampled"
-    if ext not in (".md", ".html", ".py", ".js", ".css", ".json", ".ipynb"):
+    if ext == ".svg":
+        from xml.etree import ElementTree
+        if not ElementTree.parse(path).getroot().tag.endswith("}svg"):
+            raise ValueError("invalid SVG")
+        return "parsed SVG"
+    if ext not in (".md", ".html", ".py", ".js", ".css", ".json", ".ipynb", ".txt", ".yaml") and path.name != "Dockerfile":
         return "format unsupported by validator, byte access only"
     encoding = "utf-16" if prefix in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
     text = path.read_text(encoding=encoding)

@@ -1,10 +1,11 @@
 const $ = id => document.getElementById(id)
 const map = L.map('map',{zoomControl:false,zoomSnap:.25,maxZoom:19}).setView([37.78,-122.41],13)
 const overlay = L.layerGroup().addTo(map)
+map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://routing.openstreetmap.de/about.html">OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>')
 const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+  maxZoom:19})
 const satellite = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2015-08-25/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',{
-  maxNativeZoom:9,attribution:'NASA GIBS · Terra MODIS · 25 Aug 2015 · coarse imagery'})
+  maxNativeZoom:9,attribution:'NASA EOSDIS GIBS · Terra MODIS · 25 Aug 2015 · coarse imagery'})
 for(const base of [street,satellite]) base.on('tileerror',()=>{
   if(map.hasLayer(base)) $('tiles').textContent='Some tiles unavailable · Station coordinates remain active'
 })
@@ -127,6 +128,7 @@ $('planner').addEventListener('invalid',e=>{
   if(e.target.closest('details')){mode(true);e.target.closest('details').open=true}
 },true)
 
+let release
 let defaults, options, result, selected, generation=0, controller
 const setOptions=(id,list,value)=>{
   $(id).replaceChildren(...[...new Set(list)].map(v=>new Option(v,v)))
@@ -182,20 +184,30 @@ async function calculate(e){
   const progress=()=>{if(id===generation)$('status').textContent='Planning · '+seconds+++' s elapsed · Previous results retained'}
   progress()
   const timer=setInterval(progress,1000)
+  const controllerForRequest=controller
+  const deadline=setTimeout(()=>controllerForRequest.abort(),100000)
   try{
-    const response=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),signal:controller.signal})
-    const data=await response.json()
+    const isExample=release&&JSON.stringify(params)===JSON.stringify(defaults)
+    const response=isExample?null:await fetch((release?.api||'')+'/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),signal:controller.signal})
+    const data=isExample?{source:'Precomputed',result:release.result}:await response.json()
     if(id!==generation)return
-    if(!response.ok)throw Error(response.status===422?'Unsupported scenario or invalid settings':data.detail)
+    if(response&&!response.ok)throw Error(response.status===422?'Unsupported scenario or invalid settings':data.detail)
     result=data.result; selected=null
     $('strip').classList.remove('pending')
     $('search').value='';$('matches').hidden=true
     playback(false)
     panel('settings',false);panel('results',!narrow()||!initial)
     $('status').textContent=data.source+' · '+result.city+' · '+result.date+' · '+result.mode+' · '+fmt(result.runtime)+' s solve'
-    render(params,objective); draw(); fit()
-  }catch(err){if(id===generation)$('status').textContent='Unable to plan · '+err.message}
-  finally{clearInterval(timer)}
+    render(params,objective,data.source); draw(); fit()
+  }catch(err){
+    if(id===generation){
+      $('status').textContent='Unable to plan · '+(err.name==='AbortError'?'Request timed out':err.message)
+      if(release){
+        $('status').textContent+=' · Previous plan retained. Reset for precomputed example.'
+        $('strip').classList.add('pending')
+      }
+    }
+  }finally{clearTimeout(deadline);clearInterval(timer)}
 }
 $('planner').onsubmit=calculate
 const fmt=x=>Number(x).toFixed(2), usd=x=>'$'+fmt(x)

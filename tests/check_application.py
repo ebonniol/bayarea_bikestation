@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         expect(loc("#overview")).to_contain_text("13.11%")
         page.wait_for_timeout(2750)
         print(name,page.inner_text("#status"),loc(".leaflet-tile-loaded").count())
-        path = Path("outputs/reports/phase9_1_"+name+".png")
+        path = Path("portfolio")/(name+".png")
         tmp = path.with_suffix(".tmp")
         if name!="tablet":
             tmp.write_bytes(page.screenshot())

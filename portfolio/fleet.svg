@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" role="img" aria-label="Modeled cost by available vehicles, minimum at one truck">
+<rect width="820" height="310" rx="14" fill="#eff6f6"/><g font-family="Segoe UI, Arial, sans-serif" fill="#123443">
+<text x="25" y="36" font-size="21" font-weight="bold">Daily planning cost by available fleet · USD</text>
+<text x="25" y="62" font-size="15">San Francisco · August 25, 2015 · Research benchmark · Zero-based scale</text>
+<g transform="translate(26 85)"><text y="19" font-size="16">0 trucks</text><rect x="90" width="558.9485999999999" height="24" rx="4" fill="#547183"/><text x="672" y="19" font-size="17" font-weight="bold">$1330.83</text></g>
+<g transform="translate(26 129)"><text y="19" font-size="16">1 truck</text><rect x="90" width="475.85159999999996" height="24" rx="4" fill="#008367"/><text x="672" y="19" font-size="17" font-weight="bold">$1132.98</text></g>
+<g transform="translate(26 173)"><text y="19" font-size="16">2 trucks</text><rect x="90" width="492.6516" height="24" rx="4" fill="#547183"/><text x="672" y="19" font-size="17" font-weight="bold">$1172.98</text></g>
+<g transform="translate(26 217)"><text y="19" font-size="16">3 trucks</text><rect x="90" width="509.4516" height="24" rx="4" fill="#547183"/><text x="672" y="19" font-size="17" font-weight="bold">$1212.98</text></g>
+<g transform="translate(26 261)"><text y="19" font-size="16">4 trucks</text><rect x="90" width="526.2515999999999" height="24" rx="4" fill="#547183"/><text x="672" y="19" font-size="17" font-weight="bold">$1252.98</text></g></g></svg>

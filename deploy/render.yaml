@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: bay-shift-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - key: WEB_ORIGINS
+        sync: false
+  - type: web
+    name: bay-shift
+    runtime: static
+    buildCommand: echo "Frozen Bay Shift demo"
+    staticPublishPath: ./app/frontend
+    autoDeployTrigger: "off"
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

@@ -356,3 +356,25 @@ Chrome passed desktop, tablet and mobile emulation. 599 prior output hashes matc
 assessment is internal. Read outputs/reports/phase9_1_validation_report.md and phase9_1_user_guide.md.
 Next steps require separate authorization for portfolio integration and deployment. Validate with
 first-time users, assistive technology and physical devices. Review tile terms and hosting security.
+
+## Phase 10 | Standalone release and publication status
+
+Local release, documentation and portfolio materials completed December 26, 2026. Public hosting
+and external verification remain pending Render connection and an authorized release repository.
+No push, billing or portfolio site changes. The owner confirms data-use rights for this personal
+project. Exact original license provenance remains unverified. Read docs/deployment_guide.md
+before publication. Never upload raw records, environment files or a full local working tree.
+
+Keep Phase 9.1 UI and planning semantics. app.backend.main is local. The deployment-only
+app.backend.production uses a shared validation contract, one isolated HiGHS job, a 90-second
+deadline, admission limits and a 32-entry cache. src/build_release.py builds an allowlisted
+package from frozen inputs. dist/bay-shift.zip is the independent local release. The static
+demo stays labeled Precomputed. Use --api-origin for split hosting and explicit WEB_ORIGINS.
+Framing is denied until approved. See portfolio/README.md for future embedding.
+
+See docs/reproducibility.md for maintenance, docs/technical_report.md for evidence and
+outputs/reports/final_validation_report.md for tests. 57 regressions passed, one optional
+expired Gurobi license skip. Desktop, tablet, mobile and isolated release checks passed.
+604 prior hashes matched. No Docker or external host validation yet. Retain matrix snapshots,
+regenerate the example after input changes, build into a fresh directory, verify the manifest
+and rerun browser, release and accessibility checks. Do not overwrite the historical results.

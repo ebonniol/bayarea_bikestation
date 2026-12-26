@@ -176,7 +176,7 @@ function detail(){
 function bars(rows,format=fmt,max=Math.max(.001,...rows.map(x=>x[1]))){
   return rows.map(([label,v,c=green])=>'<div class="metric">'+label+'<b>'+format(v)+'</b></div><div class="track"><div style="width:'+100*v/max+'%;background:'+c+'"></div></div>').join('')
 }
-function render(params,objective){
+function render(params,objective,source){
   const r=result,b=r.physical_and_costs
   shown.clear()
   $('routes').innerHTML='Day-start · Schematic routes · numbered stops '+r.routes.map(v=>{
@@ -194,7 +194,7 @@ function render(params,objective){
   $('snapshot').title=objective+' · '+r.city+' · '+r.date
   $('snapshot').textContent=usd(r.benefit)+' modeled benefit · '+delta(before-after)+' failures ›'
   $('snapshot').onclick=()=>{selected=null;panel('results',true);openTab(0);draw()}
-  $('plan').innerHTML='<h2>Daily plan</h2><b>'+objective+'</b><p>'+r.city+' · '+r.date+'</p>'
+  $('plan').innerHTML='<h2>Daily plan</h2><b>'+objective+'</b><p>'+r.city+' · '+r.date+' · '+source+'</p>'
   $('overview').innerHTML='<div class="hero">Modeled daily benefit<strong>'+usd(r.benefit)+' <small>'+percent+'</small></strong>'+
     r.fleet+(r.fleet===1?' vehicle':' vehicles')+' recommended · '+r.used+' dispatched</div>'+
     '<p>Includes assumed penalties. Actual savings are unknown.</p>'+
@@ -231,6 +231,8 @@ function render(params,objective){
     '<p>Moves happen at day-start. Registered docks may exceed usable capacity. Depots are hypothetical, roads reflect contemporary estimates and lines show stop order only.</p>'
   openTab(0)
 }
-fetch('/api/catalog').then(r=>r.json()).then(data=>{
+const packaged=document.body.dataset.release==='true'
+fetch(packaged?'demo.json':'/api/catalog').then(r=>r.json()).then(data=>{
+  if(packaged)release=data
   defaults=data.defaults;options=data.options;reset();$('run').disabled=false;calculate()
 }).catch(()=>{$('status').textContent='Catalog unavailable · Check server and reload'})
