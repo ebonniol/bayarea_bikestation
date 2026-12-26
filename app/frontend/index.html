@@ -1,24 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bay Shift · Bicycle planning</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
-<body><form id="planner">
-<header><button type="button" id="toggle" aria-label="Toggle settings">&#9776;</button><strong>Bay Shift</strong>
-<select id="city" aria-label="City"></select><select id="date" aria-label="Date"></select>
-<select id="model" aria-label="Forecast"><option value="hurdle">Hurdle</option><option value="poisson_history">Poisson history</option></select>
-<button id="run">Calculate</button><button type="button" id="show">Results</button></header>
-<main><aside id="settings"><h2>Plan settings</h2>
-<p>Weather-free forecast · Baseline</p>
-<select id="preset" aria-label="Preset"><option>Balanced economics</option><option>Service priority</option><option>Operating cost priority</option><option>Minimize depot loading</option><option disabled>Custom</option></select>
-<section id="fields"></section>
-<label>Travel<select id="travel"><option value="road">Road matrix</option><option value="geodesic">Geodesic</option></select></label>
-<label title="Time reserved within 150 minutes">Buffer<select id="buffer"><option value="0">0 min</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
-<label title="Fast uses local search. Standard and thorough allow 1 and 12 seconds per positive fleet for exact search.">Search<select id="mode"><option>fast</option><option>standard</option><option>thorough</option></select></label>
-<button type="button" id="reset">Reset defaults</button></aside>
+<title>Bay Shift · Fleet planner</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#67ebbf"/><path d="M6 12h19l-6-6M26 20H7l6 6" fill="none" stroke="#103435" stroke-width="3"/></svg>Bay Shift</strong><span id="purpose">Forecast bike-share demand and optimize bicycle redistribution across the Bay Area.</span>
+<button id="toggle">Settings</button>
+<button id="show">Results</button><button id="run" form="planner" disabled>Optimize redistribution</button></header>
+<div id="strip"><label for="objective">Objective</label><select id="objective"></select><span id="helpSlot"></span><span id="status" role="status">Loading scenarios…</span><button id="snapshot" hidden></button></div>
+<main><aside id="settings" hidden><button class="close" id="reset">Reset</button><h2>Plan settings</h2>
+<div class="seg"><button id="basic" class="active">Basic</button><button id="advanced">Advanced</button></div>
+<form id="planner"><section id="scenario"></section><section id="fields"></section></form></aside>
 <div id="canvas"><div id="map"></div>
-<div id="bar"><select id="layer" aria-label="Basemap"><option>Street</option><option>Satellite</option><option>Plain</option></select><button type="button" id="fit">Fit city</button></div>
-<div id="timeline"><div id="status" role="status"></div><div id="tiles"></div>
-<b id="time"></b> <input type="range" min="0" max="23" value="8" id="hour" aria-label="Hour">
-<div><i></i> Rental shortage <i class="orange"></i> Surplus / blocked returns · Daily risk</div>
-<div>+ deliver / · collect · D hypothetical depot · Schematic lines</div></div></div>
-<aside id="results"><button type="button" class="close" id="hide">&times;</button><div id="detail"></div><div id="summary"></div></aside>
-</main></form><script src="vendor/leaflet.js"></script><script src="app.js"></script></body></html>
+<div id="tools">
+<div class="seg" id="view" role="group" aria-label="Visualization"><button>Redistribution</button><button>Inventory</button><button>Service risk</button><button>Capacity</button></div>
+<div id="bar"><div id="lookup"><input id="search" type="search" placeholder="Find a station" aria-label="Find a station" autocomplete="off"><div id="matches" hidden></div></div>
+<button id="hot" aria-pressed="false">Top risk</button>
+<select id="layer" aria-label="Basemap"><option>Street</option><option>Satellite</option><option>Plain</option></select><button id="fit">Fit city</button></div></div>
+<div id="timeline"><div id="tiles"></div><div id="legend"></div>
+<div id="compare" hidden><div id="stage" class="seg" role="group" aria-label="Redistribution stage"><button>With redistribution</button><button>Without redistribution</button></div>
+<select id="risk" aria-label="Expected failures"><option>Missed rentals</option><option>Blocked returns</option></select></div>
+<div id="routes"></div>
+<div id="clock" hidden><div class="row"><button id="play" aria-label="Play">▶</button><b id="time"></b><input type="range" min="0" max="23" value="8" id="hour" aria-label="Hour">
+<select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div><small>Hour end · Moves at day-start. Daily risk stays fixed.</small></div></div></div>
+<aside id="results"><button class="close" id="hide" aria-label="Close results">×</button><div id="detail"></div><div id="summary"><div id="plan"></div><div class="seg" id="tabs" role="group" aria-label="Results sections"><button>Overview</button><button>Routes</button><button>Technical details</button></div>
+<section id="overview"></section><section id="trips" hidden></section><section id="technical" hidden></section></div></aside>
+</main><div id="tip" role="tooltip" hidden></div><script src="vendor/leaflet.js"></script><script src="app.js"></script><script src="views.js"></script></body></html>

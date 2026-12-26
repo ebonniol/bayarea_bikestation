@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id)
-const map = L.map('map',{zoomSnap:.25,maxZoom:19}).setView([37.78,-122.41],13)
+const map = L.map('map',{zoomControl:false,zoomSnap:.25,maxZoom:19}).setView([37.78,-122.41],13)
 const overlay = L.layerGroup().addTo(map)
 const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
@@ -17,25 +17,116 @@ const narrow=()=>matchMedia('(max-width:1000px)').matches
 function panel(id,open){
   $(id).hidden=!open
   if(open && narrow()) $(id==='results'?'settings':'results').hidden=true
-  map.invalidateSize()
+  for(const [button,target] of [['toggle','settings'],['show','results']])$(button).setAttribute('aria-expanded',!$(target).hidden)
+  map.invalidateSize({pan:false}); requestAnimationFrame(()=>{if(result){draw();fit()}})
 }
 for(const [button,id] of [['toggle','settings'],['show','results'],['hide','results']])
   $(button).onclick=()=>panel(id,$(id).hidden)
-panel('settings',!narrow()); panel('results',!narrow())
 
-const labels={min_fleet:'Minimum fleet',max_fleet:'Maximum fleet',Q:'Bikes per vehicle',stock:'Depot bikes',
-  service_target:'Soft target (0-1)',fixed_vehicle_cost_per_day:'Available / day',dispatch_cost_per_vehicle:'Dispatch / truck',
-  cost_per_km:'Distance / km',labor_cost_per_hour:'Labor / hour',optional_handling_cost_per_event:'Handling / event',
-  penalty_per_unfulfilled_rental:'Missed rental',penalty_per_unfulfilled_return:'Blocked return',
-  penalty_per_initial_depot_bike:'Depot / bike',shortfall_cost:'Service shortfall'}
-const bounds={min_fleet:[0,4],max_fleet:[0,4],Q:[1,40],stock:[0,40],service_target:[0,1]}
-for(const [key,label] of Object.entries(labels)){
-  const [min,max]=bounds[key]||[0,10000]
-  const group={min_fleet:'Fleet & service',fixed_vehicle_cost_per_day:'Illustrative costs · USD',penalty_per_unfulfilled_rental:'Penalties · USD per unit'}[key]
-  const hint=key==='service_target'?'Only weighted when shortfall penalty is positive':label+' · '+min+' to '+max
-  $('fields').insertAdjacentHTML('beforeend',(group?'<h3>'+group+'</h3>':'')+
-    '<label title="'+hint+'">'+label+'<input required id="'+key+'" type="number" min="'+min+'" max="'+max+'" step="'+(max===10000||max===1?'any':1)+'"></label>')
+function info(label,message){
+  return '<button type="button" class="info" aria-label="About '+label+'" data-help="'+message+'">i</button>'
 }
+let delay
+function dismiss(){clearTimeout(delay);$('tip').hidden=true}
+function explain(el){
+  dismiss()
+  const box=el.getBoundingClientRect(),tip=$('tip')
+  tip.textContent=el.dataset.help
+  if(el.parentElement.id==='helpSlot'||el.previousElementSibling?.htmlFor==='preset')tip.textContent+=' '+[
+    'Balanced restores default rates.',
+    'Service charges $20 per failure and $25 per shortfall unit.',
+    'Operating charges $1 per failure.',
+    'Depot charges $100 per issued bike.',
+    'Custom uses your edited rates.'
+  ][$('preset').selectedIndex]
+  tip.hidden=false
+  tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,box.left-40))+'px'
+  tip.style.top=(box.bottom+tip.offsetHeight+8>innerHeight?box.top-tip.offsetHeight-5:box.bottom+5)+'px'
+}
+document.addEventListener('pointerover',e=>{
+  if(e.target.dataset.help && e.pointerType==='mouse')delay=setTimeout(()=>explain(e.target),400)
+})
+document.addEventListener('pointerout',e=>{if(e.target.dataset.help&&e.pointerType==='mouse')dismiss()})
+document.addEventListener('focusin',e=>e.target.dataset.help?explain(e.target):dismiss())
+document.addEventListener('click',e=>e.target.dataset.help?explain(e.target):dismiss())
+document.addEventListener('scroll',dismiss,true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
+
+const title=(id,label,help)=>'<label for="'+id+'">'+label+'</label>'+info(label,help)
+function choice(id,label,help,values=[],seg=false){
+  const options=values.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')
+  return '<div class="field">'+title(id,label,help)+'<select '+(seg?'hidden':'')+' id="'+id+'">'+options+'</select>'+
+    (seg?'<div class="seg">'+values.map(([v,t])=>'<button type="button" data-key="'+id+'" data-value="'+v+'">'+t+'</button>').join('')+'</div>':'')+'</div>'
+}
+$('scenario').innerHTML=choice('city','City','Select one network. Changing city updates eligible dates.')+
+  choice('date','Planning day','Historical local day. Only dates with complete openings are available.')+
+  choice('model','Forecast','Weather-free hourly trips. Hurdle separates activity from volume. Poisson uses historical counts. Switching changes demand and risk.',[['hurdle','Hurdle'],['poisson_history','Poisson history']])+
+  choice('preset','Optimization objective','Replaces all USD rates. Service raises failure costs and weights shortfalls. Operating lowers missed flow costs. Depot discourages loading without banning it.',
+  ['Balanced economics','Customer service priority','Minimize operating expenses','Minimize depot usage','Custom'].map(x=>[x,x]))
+$('preset').lastChild.disabled=true
+$('objective').innerHTML=$('preset').innerHTML
+$('helpSlot').append($('preset').previousElementSibling.cloneNode(true))
+$('objective').onchange=()=>{
+  $('preset').selectedIndex=$('objective').selectedIndex
+  preset();dirty()
+}
+const sliders=[
+ ['Q','Vehicle capacity','bikes',1,40,1,'Larger loads allow more transfers per vehicle. Route time still applies.'],
+ ['stock','Depot reserve inventory','bikes',0,40,1,'More starting stock allows more depot issues. It need not all be used.'],
+ ['fixed_vehicle_cost_per_day','Availability','$/vehicle-day',0,200,5,'Larger values discourage retaining vehicles, even idle ones.'],
+ ['dispatch_cost_per_vehicle','Dispatch','$/vehicle',0,100,1,'Higher charges discourage sending out each truck.'],
+ ['cost_per_km','Distance','$/km',0,5,.05,'Higher rates favor shorter trips using the chosen distance matrix.'],
+ ['labor_cost_per_hour','Labor','$/hour',0,100,1,'Higher rates favor less time driving and handling bikes.'],
+ ['optional_handling_cost_per_event','Handling','$/event',0,10,.25,'Higher rates discourage repeated loading and unloading.'],
+ ['penalty_per_initial_depot_bike','Depot issue','$/bike',0,100,1,'Higher rates favor direct transfers over loading depot stock.'],
+ ['penalty_per_unfulfilled_rental','Missed rental','$/trip',0,50,.5,'Higher penalties favor inventory where rentals may fail.'],
+ ['penalty_per_unfulfilled_return','Blocked return','$/trip',0,50,.5,'Higher penalties favor free docks where returns may fail.'],
+ ['shortfall_cost','Service shortfall','$/unit',0,100,1,'Higher weights penalize summed service deficits. One unit is 100 percentage points. Zero disables the target.'],
+ ['service_target','Soft target','%',0,100,1,'A higher goal increases potential deficits. Only a positive shortfall penalty affects the objective. Service is never guaranteed.']
+]
+function slider([id,label,unit,min,max,step,help]){
+  const rate=unit.startsWith('$'),target=id==='service_target'
+  return '<div class="field">'+title(id,label,unit+'. '+help+(rate?' Illustrative. Type up to 10000.':''))+
+    '<input required type="number" id="'+id+'" min="'+min+'" max="'+(rate?10000:max)+'" step="'+(rate||target?'any':1)+'"> '+unit+
+    '<input aria-label="'+label+' '+unit+'" type="range" id="slide_'+id+'" min="'+min+'" max="'+max+'" step="'+step+'"></div>'
+}
+const fleet=['min_fleet','max_fleet'].map((id,i)=>title(id,i?'Maximum':'Minimum',i?'Vehicles available. Raising the ceiling adds fleet choices and search time.':'Vehicles available. Raising the floor excludes smaller fleets and can force idle cost.')+'<output id="'+id+'_out"></output>').join(' ')+
+  ' vehicles<div class="dual">'+['min','max'].map(x=>'<input aria-label="'+x+' fleet" type="range" id="'+x+'_fleet" min="0" max="4">').join('')+'</div>'
+const groups=[
+ ['Fleet configuration',fleet],
+ ['Depot and vehicle capacity',sliders.slice(0,2).map(slider).join('')],
+ ['Operating costs',sliders.slice(2,8).map(slider).join('')],
+ ['Customer service penalties',sliders.slice(8).map(slider).join('')+'<p>Soft target only affects cost with a positive shortfall penalty.</p>'],
+ ['Route constraints',choice('travel','Travel','Road uses contemporary travel estimates. Straight-line distances ignore road barriers. Lines show order only.',[['road','Road matrix'],['geodesic','Straight line']])+choice('buffer','Time reserve','Minutes withheld from 150 per route. More reserve leaves less planning time for stops.',[0,10,15].map(x=>[x,x+' min']),true)],
+ ['Solver configuration',choice('mode','Search','Fast uses heuristics. Standard and Thorough add 1 and 12 seconds of exact search per positive fleet. Longer searches can improve plans without proving optimality.', ['fast','standard','thorough'].map(x=>[x,x]),true)]
+]
+$('fields').innerHTML=groups.map(([name,body])=>'<details><summary>'+name+'</summary>'+body+'</details>').join('')
+function mode(advanced){
+  $('model').parentElement.hidden=!advanced
+  $('basic').setAttribute('aria-pressed',!advanced)
+  $('advanced').setAttribute('aria-pressed',advanced)
+  $('basic').classList.toggle('active',!advanced);$('advanced').classList.toggle('active',advanced)
+  Array.from($('fields').children).forEach((el,i)=>{el.hidden=!advanced&&i>1;el.open=!advanced||i===0})
+}
+$('basic').onclick=()=>mode(false);$('advanced').onclick=()=>mode(true);mode(false)
+function sync(){
+  $('objective').selectedIndex=$('preset').selectedIndex
+  for(const [id] of sliders)$('slide_'+id).value=$(id).value
+  for(const id of ['min_fleet','max_fleet'])$(id+'_out').value=$(id).value
+  const equal=$('min_fleet').value===$('max_fleet').value
+  $('min_fleet').style.transform=equal?'translateY(-7px)':''
+  $('max_fleet').style.transform=equal?'translateY(7px)':''
+  for(const el of document.querySelectorAll('[data-key]'))el.setAttribute('aria-pressed',$(el.dataset.key).value===el.dataset.value)
+}
+$('fields').onclick=e=>{
+  const {key,value}=e.target.dataset
+  if(key){$(key).value=value;sync();dirty()}
+}
+$('planner').addEventListener('invalid',e=>{
+  panel('settings',true)
+  if(e.target.closest('details')){mode(true);e.target.closest('details').open=true}
+},true)
+
 let defaults, options, result, selected, generation=0, controller
 const setOptions=(id,list,value)=>{
   $(id).replaceChildren(...[...new Set(list)].map(v=>new Option(v,v)))
@@ -49,30 +140,41 @@ function preset(){
   const rates={...defaults.rates,...[{}, {penalty_per_unfulfilled_rental:20,penalty_per_unfulfilled_return:20,shortfall_cost:25},
     {penalty_per_unfulfilled_rental:1,penalty_per_unfulfilled_return:1},{penalty_per_initial_depot_bike:100}][$('preset').selectedIndex]}
   for(const k in rates) $(k).value=rates[k]
+  sync()
 }
 $('preset').onchange=preset
 function reset(){
   setOptions('city',options.map(r=>r[0]),defaults.city)
   for(const k in defaults) if(k!=='rates') $(k).value=defaults[k]
-  dates(defaults.date); $('preset').selectedIndex=0; preset()
+  $('service_target').value=defaults.service_target*100; dates(defaults.date); $('preset').selectedIndex=0; preset()
   $('max_fleet').setCustomValidity('')
 }
 function dirty(){
   generation++; controller?.abort()
-  $('status').textContent='Settings changed · Calculate to update the displayed plan'
+  $('objective').selectedIndex=$('preset').selectedIndex
+  $('strip').classList.add('pending')
+  if(result)$('snapshot').textContent='Previous plan · '+$('snapshot').title
+  $('status').textContent='Unapplied changes · Optimize to use new settings or a cached plan'
   $('max_fleet').setCustomValidity(+$('min_fleet').value>+$('max_fleet').value?'Maximum below minimum':'')
 }
 $('reset').onclick=()=>{reset();dirty()}
 $('planner').oninput=e=>{
-  if(['hour','layer'].includes(e.target.id))return
-  if(e.target.id in defaults.rates) $('preset').selectedIndex=4
+  if(!defaults)return
+  const id=e.target.id.replace(/^slide_/,'')
+  if(e.target.id!==id)$(id).value=e.target.value
+  if(+$('min_fleet').value>+$('max_fleet').value)$(id).value=$(id==='min_fleet'?'max_fleet':'min_fleet').value
+  sync()
+  if(id in defaults.rates) $('preset').selectedIndex=4
   dirty()
 }
 async function calculate(e){
   e?.preventDefault()
   const params=structuredClone(defaults)
   for(const k in params) if(k!=='rates') params[k]=typeof params[k]==='number'?+$(k).value:$(k).value
+  params.service_target/=100
   for(const k in params.rates) params.rates[k]=+$(k).value
+  const objective=$('preset').value
+  const initial=!result
   const id=++generation
   controller?.abort(); controller=new AbortController()
   if(narrow()){panel('settings',false);panel('results',false)}
@@ -84,10 +186,14 @@ async function calculate(e){
     const response=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),signal:controller.signal})
     const data=await response.json()
     if(id!==generation)return
-    if(!response.ok)throw Error(response.status===422?'Check scenario inputs':data.detail)
+    if(!response.ok)throw Error(response.status===422?'Unsupported scenario or invalid settings':data.detail)
     result=data.result; selected=null
+    $('strip').classList.remove('pending')
+    $('search').value='';$('matches').hidden=true
+    playback(false)
+    panel('settings',false);panel('results',!narrow()||!initial)
     $('status').textContent=data.source+' · '+result.city+' · '+result.date+' · '+result.mode+' · '+fmt(result.runtime)+' s solve'
-    render(); draw(); fit()
+    render(params,objective); draw(); fit()
   }catch(err){if(id===generation)$('status').textContent='Unable to plan · '+err.message}
   finally{clearInterval(timer)}
 }
@@ -96,64 +202,3 @@ const fmt=x=>Number(x).toFixed(2), usd=x=>'$'+fmt(x)
 const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
   rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const colors=['#6941cd','#008372','#d62065','#875224']
-function fit(){
-  if(result) map.fitBounds(result.stations.map(s=>s.xy),{paddingTopLeft:[44,65],paddingBottomRight:[44,170]})
-}
-$('fit').onclick=fit
-function pin(xy,text,color,title){
-  return L.marker(xy,{title,icon:L.divIcon({className:'',iconSize:[29,29],
-    html:'<div class="pin" style="background:'+color+'">'+text+'</div>'})}).addTo(overlay).bindTooltip(title)
-}
-function draw(){
-  overlay.clearLayers()
-  const h=+$('hour').value
-  $('time').textContent=String(h).padStart(2,'0')+':00'
-  if(!result)return
-  for(const r of result.routes){
-    const path=result.stops.filter(e=>e.vehicle===r.vehicle).map(e=>[e.lat,e.lon])
-    L.polyline(path,{color:colors[r.vehicle],weight:4,dashArray:'8 5'}).addTo(overlay)
-  }
-  for(const s of result.stations){
-    const d=s.end-s.start, stop=result.stops.find(e=>e.node===s.id)
-    const title=s.name+' · '+s.start+'/'+s.capacity+' opening · '+fmt(s.hours[h][5])+' projected end of hour · '+fmt(s.before[0])+' missed rentals / '+fmt(s.before[1])+' blocked returns before'
-    const label=stop?(d>0?'+':'')+d+'<sub style="background:'+colors[stop.vehicle]+'">'+stop.seq+'</sub>':'·'
-    pin(s.xy,label,s.before[0]>=s.before[1]?'#1261a2':'#ba500f',title).on('click',()=>{
-      selected=s; detail();panel('results',true);map.panTo(s.xy)
-    })
-  }
-  pin(result.depot,'D','#143340','Hypothetical depot · '+result.stock+' bikes')
-  detail()
-}
-$('hour').oninput=draw
-function detail(){
-  const s=selected,h=+$('hour').value
-  if(!s){$('detail').innerHTML='<p>Select a station for hourly detail</p>';return}
-  const [d,a,od,oa,before,after]=s.hours[h]
-  const line=(i,color)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+s.hours.map((r,j)=>[j*11,80-76*r[i]/s.capacity].join(',')).join(' ')+'"/>'
-  $('detail').innerHTML='<h2>'+s.name+'</h2>'+s.capacity+' registered docks · '+s.start+' observed -> '+s.end+' planned bikes<br><b>'+
-    (s.end>s.start?'Deliver '+(s.end-s.start):s.end<s.start?'Collect '+(s.start-s.end):'No move')+'</b>'+
-    table([h+':00','Observed','Forecast'],[['Arrivals',oa,fmt(a)],['Departures',od,fmt(d)]])+
-    '<small>End-of-hour projection · 00-23 h<br>Gray without moves · Green with plan</small><svg viewBox="-2 0 258 86"><path stroke="#ccc" d="M'+h*11+' 0v82"/>'+line(4,'#8997a5')+line(5,'#008372')+'</svg>'+
-    table(['Simulation','Before','After'],[['Bikes at hour end',fmt(before),fmt(after)],['Missed rentals / day',fmt(s.before[0]),fmt(s.after[0])],['Blocked returns / day',fmt(s.before[1]),fmt(s.after[1])]])+
-    '<p>Hourly paths use mean departures first. Daily losses average stochastic draws.</p>'
-}
-function render(){
-  const r=result,b=r.physical_and_costs
-  const proof=r.certified?'Proven optimal within range':(r.fleet_separated?'Fleet size certified · ':'Fleet uncertain · ')+'Best known feasible'
-  $('summary').innerHTML='<h2>Daily plan</h2><p>'+[r.city,r.date,r.model,r.travel,r.mode].join(' · ')+'</p><b>'+r.fleet+' available · '+r.used+' dispatched</b>'+
-    table(['Modeled cost','USD'],[['No redistribution',usd(r.baseline)],['With plan',usd(r.total)],['Net benefit',usd(r.benefit)]])+
-    '<p>Illustrative penalties and expenses · Modeled benefit is not profit.</p>'+
-    '<details><summary>Cost breakdown</summary>'+table(['Component','USD'],['availability','dispatch','mileage','labor','handling','rental_penalty','return_penalty','floor_penalty','depot_penalty'].map(k=>[k.replace('_',' '),usd(b[k])]))+'</details>'+
-    '<h3>Expected daily service</h3>'+fmt(b.R)+' missed rentals · '+fmt(b.T)+' blocked returns<br>'+b.station_pickups+' collected · '+b.station_deliveries+' delivered<br>'+b.S+' depot bikes loaded · '+b.depot_end+' left at close'+
-    '<h3>Fleet comparison</h3>'+proof+'<br>Overall gap '+fmt(100*(r.total-r.lower)/Math.max(.00001,r.total))+'% · Competing sizes '+(r.competing.join(', ')||'none')+
-    table(['Fleet','Cost','Gap','Solver'],r.fleet_comparison.map(x=>[x.fleet,usd(x.total),fmt(100*x.gap)+'%',x.status]))+
-    '<p>not_run = heuristic only. Time limits can leave uncertainty.</p><h3>Schematic routes · '+r.limit+' min cap</h3>'+
-    (r.routes.map(v=>{
-      const slack=r.limit-v.minutes
-      return '<b style="color:'+colors[v.vehicle]+'">Vehicle '+(v.vehicle+1)+'</b> · '+fmt(v.km)+' km · '+fmt(v.minutes)+' min<p class="'+(slack<10?'warn':'')+'">'+(slack<10?'Tight route · ':'')+fmt(slack)+' min slack after '+r.buffer+' min reserve</p><details><summary>'+v.stops+' stops · Peak '+v.peak+'/'+r.Q+' bikes</summary>'+
-        table(['Sequence','In','+/-','Out'],r.stops.filter(x=>x.vehicle===v.vehicle).map(x=>[x.seq+' '+x.name,x.arrival,x.pickup-x.delivery,x.departure]))+'</details>'
-    }).join('')||'No dispatch')
-}
-fetch('/api/catalog').then(r=>r.json()).then(data=>{
-  defaults=data.defaults;options=data.options;reset();calculate()
-}).catch(()=>{$('status').textContent='Catalog unavailable · Check server and reload'})

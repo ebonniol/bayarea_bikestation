@@ -129,9 +129,19 @@ class Synthetic(unittest.TestCase):
 
     def test_cross_solver(self):
         try:
-            q,_,info=solve(self.s,self.c,dict(self.cfg,solver="gurobi"),self.travel)
-        except ImportError:
-            self.skipTest("Gurobi unavailable under Windows Application Control")
+            import gurobipy as gp
+        except ImportError as exc:
+            self.skipTest(f"Optional Gurobi import unavailable: {exc}")
+        # Check licensing separately so solver and comparison errors still fail.
+        with gp.Env(empty=True) as env:
+            env.setParam("OutputFlag", 0)
+            try:
+                env.start()
+            except gp.GurobiError as exc:
+                if exc.errno != gp.GRB.Error.NO_LICENSE:
+                    raise
+                self.skipTest(f"Optional Gurobi unavailable ({exc.errno}): {exc}")
+        q,_,info=solve(self.s,self.c,dict(self.cfg,solver="gurobi"),self.travel)
         self.assertEqual(q,self.q)
         self.assertAlmostEqual(info["objective"],.105)
 

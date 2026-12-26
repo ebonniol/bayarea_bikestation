@@ -38,6 +38,14 @@ stochastic_inventory_summary transit_proxy""".split()
 
 
 def inventory():
+    yield ROOT / "phase9_1_review.zip"
+    for name in ("ux_report.md", "user_guide.md", "validation_report.md", "desktop.png", "mobile.png"):
+        yield OUT / "reports" / ("phase9_1_" + name)
+    yield ROOT / "phase9_review.zip"
+    yield ROOT / "app/frontend/views.js"
+    yield ROOT / "tests/check_application.py"
+    for name in ("ux_report.md", "user_guide.md", "validation_report.md", "desktop.png", "mobile.png"):
+        yield OUT / "reports" / ("phase9_" + name)
     yield ROOT / "phase8_review.zip"
     for name in ("report.md", "architecture.md", "limitations.md", "validation_report.md",
                  "desktop.png", "mobile.png"):
