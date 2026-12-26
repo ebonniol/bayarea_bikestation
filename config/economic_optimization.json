@@ -1,0 +1,31 @@
+{
+ "currency":"USD","scenario":"baseline","max_fleet":4,"seed":710,
+ "central":{
+ "fixed_vehicle_cost_per_day":40,"dispatch_cost_per_vehicle":8,
+ "cost_per_km":0.55,"labor_cost_per_hour":25,"optional_handling_cost_per_event":0,
+ "penalty_per_unfulfilled_rental":6,"penalty_per_unfulfilled_return":4,
+ "penalty_per_initial_depot_bike":2,"shortfall_cost":0},
+ "service_target":0.95,
+ "daily_fee_grid":[0,0.5,1,5,10,20,29,30,40,80,120,200,230,238,250],
+ "modes":{"fast":[0,2],"standard":[1,5],"thorough":[12,10]},
+ "road_keys":{"San Francisco":25,"San Jose":12,"Mountain View":8,"Palo Alto":4,"Redwood City":0},
+ "profiles":{
+ "low":{"fixed_vehicle_cost_per_day":10,"dispatch_cost_per_vehicle":0,"cost_per_km":0.25,"labor_cost_per_hour":15},
+ "high":{"fixed_vehicle_cost_per_day":100,"dispatch_cost_per_vehicle":20,"cost_per_km":1,"labor_cost_per_hour":45},
+ "free_fleet":{"fixed_vehicle_cost_per_day":0},
+ "expensive":{"fixed_vehicle_cost_per_day":120},
+ "dispatch":{"dispatch_cost_per_vehicle":30},
+ "mileage":{"cost_per_km":2},
+ "labor":{"labor_cost_per_hour":50},
+ "quiet_value":{"penalty_per_unfulfilled_rental":1,"penalty_per_unfulfilled_return":1},
+ "priority":{"penalty_per_unfulfilled_rental":20,"penalty_per_unfulfilled_return":20},
+ "rental":{"penalty_per_unfulfilled_rental":12},
+ "return":{"penalty_per_unfulfilled_return":12},
+ "depot_free":{"penalty_per_initial_depot_bike":0},
+ "depot_high":{"penalty_per_initial_depot_bike":20},
+ "interaction":{"fixed_vehicle_cost_per_day":120,"penalty_per_unfulfilled_rental":12},
+ "near_switch":{"penalty_per_unfulfilled_rental":2,"penalty_per_unfulfilled_return":2},
+ "premium":{"fixed_vehicle_cost_per_day":65,"cost_per_km":0.85,"dispatch_cost_per_vehicle":12},
+ "floor":{"shortfall_cost":25}
+ }
+}

@@ -76,6 +76,8 @@ class Model:
 
 
 def prices(cfg):
+    if cfg.get("currency")=="USD":
+        return cfg["weights"]
     w,r=cfg["weights"],cfg["references"]
     if set(w)!=set("DRTHPS") or not any(w.values()) or any(
         not np.isfinite(w[k]+r[k]) or w[k]<0 or r[k]<=0 for k in w):
@@ -124,7 +126,7 @@ def route(m,z,b,travel,cfg,fixed=None):
         if fixed is not None:
             m.row([(z[i][fixed[i]],1)],1,1)
     for k in range(cfg["fleet"]):
-        use=m.var()
+        use=m.var(c=cfg.get("dispatch_usd",0))
         order={i:m.var(n,kind="C") for i in nodes}
         dist=[]
         duration=[]
@@ -166,6 +168,8 @@ def route(m,z,b,travel,cfg,fixed=None):
             m.row([(l,1) for a,l in outgoing[i]]+[(l,-1) for a,l in incoming[i]]+[(p,-1),(d,1)],0,0)
             duration.extend([(visit,cfg["stop"]),(p,cfg["pickup"]),(d,cfg["delivery"])])
         all_dist+=dist
+        for variable,minutes in duration:
+            m.cost[variable]+=minutes*cfg.get("minute_usd",0)
         m.row(dist+[(use,-cfg["km"])],-np.inf,0)
         m.row(duration+[(use,-cfg["minutes"])],-np.inf,0)
     for i,assigned in assignment.items():
@@ -225,6 +229,11 @@ def greedy(s,c,cfg,travel):
                         continue
                     gain=values[j,b[j]]-values[j,q]-w["H"]*abs(delta)-w["S"]*start
                     gain-=w["D"]*(d+back-(travel[i,-1][0] if i else 0))
+                    if "minute_usd" in cfg:
+                        previous=minutes+travel[i,-1][1]+load*cfg["unload"] if i else 0
+                        gain-=cfg["minute_usd"]*(tm+bt+after*cfg["unload"]-previous)
+                        if not i:
+                            gain-=cfg["dispatch_usd"]
                     if gain>1e-9 and (best is None or gain>best[0]):
                         best=gain,j,q,start,after,d,tm
             if best is None:

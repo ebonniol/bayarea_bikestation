@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleet economics · Bay Area</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1340px;padding:2%;color:#17364a;background:#edf2f4;font:15px/1.5 system-ui}
+header{background:#102f43;color:white;padding:22px;border-radius:12px}h1,h2,p{margin:4px 0 10px}h2{font-size:19px}
+section{background:white;margin-top:12px;border-radius:12px;padding:16px;overflow:auto;min-width:0}main{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{max-width:100%;font:inherit;padding:6px}aside{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+article{background:#e6f4ef;padding:10px;flex:auto}b{display:block;color:#046659;font-size:21px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:7px;text-align:right;border-bottom:1px solid #dce6ea}td:first-child,th:first-child{text-align:left}
+svg{display:block;width:100%;background:#f6f9fb}svg text{font:13px system-ui;fill:#153548;paint-order:stroke;stroke:white;stroke-width:3px}
+.win{background:#d8f3ea}small{color:#485f6d}a{color:#026d66}button{cursor:pointer} @media(max-width:820px){main{display:block}h1{font-size:23px}}
+</style><header>PHASE 7 &nbsp; / &nbsp; BAY AREA BIKE SHARE<h1>What does redistribution buy?</h1>Precomputed analytical scenarios · Illustrative USD per planning day · No live optimization</header>
+<section><label>Experiment <select id="cases"></select></label> <label>Available vehicles <select id="fleet"></select></label>
+<aside id="stats"></aside><p id="note"></p></section>
+<main><section><h2>Fleet size and modeled cost</h2><div id="bars"></div><p>Teal = operator expense · amber = service penalties · purple = depot penalty. Black tick marks the lower bound. ★ preferred.</p><div id="grid"></div></section>
+<section><h2>Daily cost breakdown</h2><div id="bill"></div></section></main>
+<section><h2>Before and after · independent draws</h2><div id="before"></div><p>Same 512 demand draws, frozen decisions. Probability measures strictly positive modeled benefit. No measured operator savings.</p></section>
+<main><section><h2>Station geography · north up</h2><div id="map"></div><small>◆ Hypothetical depot · labels are vehicle.stop · gray stations unchanged. Hover for stock changes. Lines show visit order only. No road polylines.</small></section>
+<section><h2>Transfers and station outcomes</h2><div id="events"></div><div id="stations"></div></section></main>
+<section><h2>Break-even · selected plans at each fleet size</h2><div id="break"></div><small>Pairwise thresholds only. The rental column holds return value fixed. Dashes indicate no positive denominator. Negative thresholds imply other benefits already cover the increment.</small><details><summary>Vary the daily availability fee</summary><div id="fees"></div></details></section>
+<section><h2>Reoptimized sensitivities</h2><p>Select a case to inspect fleet alternatives. Rates and vehicle limits are hypothetical.</p><div id="sens"></div></section>
+<section>Road tables © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via <a href="https://routing.openstreetmap.de/about.html">FOSSGIS OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>. Contemporary travel assumptions applied to 2015 demand.</section>
+<script>
+const data=__DATA__, E=k=>document.getElementById(k),C=E("cases"),N=E("fleet"),colors=["#3953aa","#bd356b","#7e511f","#0f8076"];
+const fmt=x=>x==null?"—":typeof x==="number"?+x.toFixed(3):String(x).replaceAll("&","&amp;").replaceAll("<","&lt;"), usd=x=>"$"+x.toFixed(2),pct=x=>(100*x).toFixed(2)+"%";
+function table(head,rows,ix=-1){return '<table><tr>'+head.map(x=>'<th>'+x+'</th>').join("")+'</tr>'+rows.map((r,i)=>'<tr class="'+(i===ix?"win":"")+'">'+r.map(v=>'<td>'+fmt(v)+'</td>').join("")+'</tr>').join("")+'</table>'}
+function svg(h,inside){return '<svg viewBox="0 0 510 '+h+'">'+inside+'</svg>'}
+for(let x of data.summary)C.add(new Option([x.case,x.city,x.date,x.model,x.travel,"Q"+x.Q].join(" · "),x.case));
+function change(){
+ N.innerHTML="";for(let x of data.fleet.filter(x=>x.case===C.value)){N.add(new Option(x.fleet,x.fleet));if(x.chosen)N.value=x.fleet}
+ draw()
+}
+function draw(){
+ let f=data.fleet.filter(x=>x.case===C.value),s=data.summary.find(x=>x.case===C.value),r=f.find(x=>x.fleet==N.value),a=data.stations.filter(x=>x.id===r.id),g=data.stops.filter(x=>x.id===r.id),y=data.evaluation.find(x=>x.id===r.id),z=data.evaluation.find(x=>x.case===C.value&&x.fleet===0);
+ E("stats").innerHTML=Object.entries({"Preferred fleet":s.fleet,"Viewing / used":r.fleet+" / "+r.used,"Planning cost":usd(r.total),"Benefit":usd(r.benefit),"Gross depot load":r.S,"Route gap":pct(r.gap)}).map(([k,v])=>'<article>'+k+'<b>'+v+'</b></article>').join("");
+ E("note").textContent=(s.certified?"Certified within tolerance":s.fleet_separated?"Other fleet bounds exclude a cheaper fleet. Route optimum unproven.":"Fleet bounds overlap. Competing sizes "+s.competing)+" · Viewing "+r.method+" · solver "+r.status;
+ let scale=360/Math.max(1,...f.map(v=>v.total));
+ E("fees").innerHTML=table(["USD per van","Preferred fleet","Used","Total","Lower bound","Competing sizes"],data.fees.filter(v=>v.case===s.case).map(v=>[v.fee,v.preferred,v.used,usd(v.total),usd(v.lower),v.competing]));
+ E("bars").innerHTML=svg(34*f.length+10,f.map((v,i)=>{let x=44,t=10+34*i;return '<text x="5" y="'+(t+15)+'">'+v.fleet+(v.chosen?" ★":"")+'</text>'+["operator","service","depot_penalty"].map((k,j)=>{let w=v[k]*scale;x+=w;return '<rect x="'+(x-w)+'" y="'+t+'" width="'+w+'" height="19" fill="'+["#077768","#e8ad49","#825ca2"][j]+'"/>'}).join("")+'<path stroke="black" stroke-width="2" d="M'+(44+scale*v.lower)+' '+(t-3)+'v25"/><text x="420" y="'+(t+15)+'">'+usd(v.total)+'</text>'}).join(""));
+ E("grid").innerHTML=table(["Fleet","Used","Operator","Service","Lower","Total"],f.map(v=>[v.fleet,v.used,usd(v.operator),usd(v.service),usd(v.lower),usd(v.total)]),r.fleet);
+ E("bill").innerHTML=table(["Component","Quantity","USD"],[["Availability",r.fleet,r.availability],["Dispatched",r.used,r.dispatch],["Mileage · km",r.D,r.mileage],["Labor · min",r.minutes,r.labor],["Handling",r.H,r.handling],["Rental failures",r.R,r.rental_penalty],["Return failures",r.T,r.return_penalty],["Depot loading",r.S,r.depot_penalty],["Shortfall",r.P,r.floor_penalty],["Total","",r.total]].map(v=>[v[0],v[1],usd(v[2])]));
+ E("before").innerHTML=table(["Policy","Miss rentals","Miss returns","Operator","Mean total","5–95% cost","Benefit","P(gain)"],[z,y].map((v,j)=>[j?"Viewed fleet":"No action",v.rental_failures,v.return_failures,usd(v.operator),usd(v.total),usd(v.p05)+" – "+usd(v.p95),usd(v.benefit),pct(v.probability_better)]));
+ let lat=a[0].depot_lat,lon=a[0].depot_lon,dx=Math.cos(lat*Math.PI/180),ratio=196/Math.max(.001,...a.map(v=>Math.max(Math.abs(v.lat-lat),Math.abs(v.lon-lon)*dx)));
+ const X=v=>255+(v.lon-lon)*ratio*dx,Y=v=>218-(v.lat-lat)*ratio;
+ let map="";
+ for(let v of g.filter(v=>v.seq>0)){let p=g.find(u=>u.vehicle===v.vehicle&&u.seq===v.seq-1);map+='<path stroke-width="2" stroke="'+colors[v.vehicle%4]+'" d="M'+X(p)+' '+Y(p)+'L'+X(v)+' '+Y(v)+'"/>'}
+ for(let v of a){let j=g.find(u=>u.node===v.station_id);map+='<circle cx="'+X(v)+'" cy="'+Y(v)+'" r="5" fill="'+(j?colors[j.vehicle%4]:"#899fa7")+'"><title>'+fmt(v.name)+' '+v.initial+' → '+v.final+'</title></circle>'+(j?'<text x="'+(X(v)+6)+'" y="'+(Y(v)-4)+'">'+(j.vehicle+1)+'.'+j.seq+'</text>':"")}
+ E("map").innerHTML=svg(440,map+'<text x="255" y="218">◆ Depot</text>');
+ E("events").innerHTML=g.length?table(["Stop","Station","Pickup","Deliver","Load out"],g.map(v=>[v.vehicle+1+"."+v.seq,v.name,v.pickup,v.delivery,v.departure])):"No vehicle dispatched";
+ E("stations").innerHTML="<details><summary>All stations · expected misses</summary>"+table(["ID","Start","End","Rentals","Returns"],a.map(v=>[v.station_id,v.initial,v.final,v.miss_rental,v.miss_return]))+"</details>";
+ E("break").innerHTML=table(["Fleets","Δ rentals avoided","Δ returns avoided","Equal value","Rental only","Max daily fixed / extra van"],data.breakEven.filter(v=>v.case===s.case).map(v=>[v.base_fleet+" → "+v.new_fleet,v.rental_avoided,v.return_avoided,v.equal_value,v.rental_value,v.fixed_per_added]));
+ E("sens").innerHTML=table(["Case","Capacity","Fleet","Used","km","Misses","Cost","Benefit","Eval benefit","Fleet separated"],data.summary.map(x=>[x.case,x.Q,x.fleet,x.used,x.D,x.failures,usd(x.total),usd(x.benefit),usd(x.evaluation_benefit),x.fleet_separated]),C.selectedIndex);
+ E("sens").querySelectorAll("tr:not(:first-child)").forEach((tr,i)=>{tr.style.cursor="pointer";tr.onclick=()=>{C.selectedIndex=i;change();window.scrollTo(0,0)}})
+}
+C.onchange=change;N.onchange=draw;change()
+</script></html>

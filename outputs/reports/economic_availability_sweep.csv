@@ -1,0 +1,436 @@
+case,fee,preferred,used,plan,total,lower,competing,separated,certified
+Mountain_View,0,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,0.5,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,1,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,5,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,10,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,20,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,29,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,30,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,40,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,80,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,120,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,200,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,230,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,238,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Mountain_View,250,0,0,Mountain_View-0-initial,0.875,0.875,[],True,True
+Palo_Alto,0,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,0.5,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,1,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,5,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,10,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,20,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,29,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,30,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,40,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,80,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,120,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,200,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,230,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,238,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Palo_Alto,250,0,0,Palo_Alto-0-initial,0,0,[],True,True
+Redwood_City,0,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,0.5,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,1,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,5,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,10,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,20,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,29,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,30,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,40,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,80,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,120,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,200,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,230,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,238,0,0,Redwood_City-0-initial,0,0,[],True,True
+Redwood_City,250,0,0,Redwood_City-0-initial,0,0,[],True,True
+San_Jose,0,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,0.5,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,1,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,5,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,10,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,20,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,29,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,30,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,40,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,80,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,120,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,200,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,230,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,238,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+San_Jose,250,0,0,San_Jose-0-initial,4.578125,4.578125,[],True,True
+capacity16,0,1,1,capacity16-1-from-central-1-local,1092.984983,982.3671875,"[2, 3, 4]",False,False
+capacity16,0.5,1,1,capacity16-1-from-central-1-local,1093.484983,982.8671875,"[2, 3, 4]",False,False
+capacity16,1,1,1,capacity16-1-from-central-1-local,1093.984983,983.3671875,"[2, 3, 4]",False,False
+capacity16,5,1,1,capacity16-1-from-central-1-local,1097.984983,987.3671875,"[2, 3, 4]",False,False
+capacity16,10,1,1,capacity16-1-from-central-1-local,1102.984983,992.3671875,"[3, 4]",False,False
+capacity16,20,1,1,capacity16-1-from-central-1-local,1112.984983,1002.367188,"[3, 4]",False,False
+capacity16,29,1,1,capacity16-1-from-central-1-local,1121.984983,1011.367188,"[3, 4]",False,False
+capacity16,30,1,1,capacity16-1-from-central-1-local,1122.984983,1012.367188,"[3, 4]",False,False
+capacity16,40,1,1,capacity16-1-from-central-1-local,1132.984983,1022.367188,[3],False,False
+capacity16,80,1,1,capacity16-1-from-central-1-local,1172.984983,1062.367188,[],True,False
+capacity16,120,1,1,capacity16-1-from-central-1-local,1212.984983,1102.367188,[],True,False
+capacity16,200,1,1,capacity16-1-from-central-1-local,1292.984983,1182.367188,[],True,False
+capacity16,230,1,1,capacity16-1-from-central-1-local,1322.984983,1212.367188,[],True,False
+capacity16,238,0,0,capacity16-0-initial,1330.832031,1220.367188,[1],False,False
+capacity16,250,0,0,capacity16-0-initial,1330.832031,1232.367188,[1],False,False
+capacity20,0,1,1,capacity20-1-local,1088.597661,1084.179186,"[2, 3, 4]",False,False
+capacity20,0.5,1,1,capacity20-1-local,1089.097661,1086.179186,"[2, 3, 4]",False,False
+capacity20,1,1,1,capacity20-1-local,1089.597661,1087.371164,"[2, 3, 4]",False,False
+capacity20,5,1,1,capacity20-1-local,1093.597661,1093.597661,[],True,True
+capacity20,10,1,1,capacity20-1-local,1098.597661,1098.597661,[],True,True
+capacity20,20,1,1,capacity20-1-local,1108.597661,1108.597661,[],True,True
+capacity20,29,1,1,capacity20-1-local,1117.597661,1117.597661,[],True,True
+capacity20,30,1,1,capacity20-1-local,1118.597661,1118.597661,[],True,True
+capacity20,40,1,1,capacity20-1-local,1128.597661,1128.597661,[],True,True
+capacity20,80,1,1,capacity20-1-local,1168.597661,1168.597661,[],True,True
+capacity20,120,1,1,capacity20-1-local,1208.597661,1208.597661,[],True,True
+capacity20,200,1,1,capacity20-1-local,1288.597661,1288.597661,[],True,True
+capacity20,230,1,1,capacity20-1-local,1318.597661,1318.597661,[],True,True
+capacity20,238,1,1,capacity20-1-local,1326.597661,1326.597661,[],True,True
+capacity20,250,0,0,capacity20-0-initial,1330.832031,1330.832031,[],True,True
+capacity5,0,1,1,capacity5-1-local,1184.985719,982.3671875,"[2, 3, 4]",False,False
+capacity5,0.5,1,1,capacity5-1-local,1185.485719,983.3671875,"[2, 3, 4]",False,False
+capacity5,1,1,1,capacity5-1-local,1185.985719,984.3671875,"[2, 3, 4]",False,False
+capacity5,5,1,1,capacity5-1-local,1189.985719,992.3671875,"[2, 3, 4]",False,False
+capacity5,10,1,1,capacity5-1-local,1194.985719,1002.367188,"[2, 3, 4]",False,False
+capacity5,20,1,1,capacity5-1-local,1204.985719,1022.367188,"[2, 3, 4]",False,False
+capacity5,29,1,1,capacity5-1-local,1213.985719,1040.367188,"[2, 3, 4]",False,False
+capacity5,30,1,1,capacity5-1-local,1214.985719,1042.367188,"[2, 3, 4]",False,False
+capacity5,40,1,1,capacity5-1-local,1224.985719,1062.367188,"[2, 3, 4]",False,False
+capacity5,80,1,1,capacity5-1-local,1264.985719,1142.367188,"[2, 3]",False,False
+capacity5,120,1,1,capacity5-1-local,1304.985719,1222.367188,[2],False,False
+capacity5,200,0,0,capacity5-0-initial,1330.832031,1330.832031,[],True,True
+capacity5,230,0,0,capacity5-0-initial,1330.832031,1330.832031,[],True,True
+capacity5,238,0,0,capacity5-0-initial,1330.832031,1330.832031,[],True,True
+capacity5,250,0,0,capacity5-0-initial,1330.832031,1330.832031,[],True,True
+central,0,1,1,central-1-local,1092.984983,1087.910143,"[2, 3, 4]",False,False
+central,0.5,1,1,central-1-local,1093.484983,1089.831728,"[2, 3, 4]",False,False
+central,1,1,1,central-1-local,1093.984983,1090.831728,"[2, 3, 4]",False,False
+central,5,1,1,central-1-local,1097.984983,1095.461045,[],True,False
+central,10,1,1,central-1-local,1102.984983,1100.461045,[],True,False
+central,20,1,1,central-1-local,1112.984983,1110.461045,[],True,False
+central,29,1,1,central-1-local,1121.984983,1119.461045,[],True,False
+central,30,1,1,central-1-local,1122.984983,1120.461045,[],True,False
+central,40,1,1,central-1-local,1132.984983,1130.461045,[],True,False
+central,80,1,1,central-1-local,1172.984983,1170.461045,[],True,False
+central,120,1,1,central-1-local,1212.984983,1210.461045,[],True,False
+central,200,1,1,central-1-local,1292.984983,1290.461045,[],True,False
+central,230,1,1,central-1-local,1322.984983,1320.461045,[],True,False
+central,238,0,0,central-0-initial,1330.832031,1328.461045,[1],False,False
+central,250,0,0,central-0-initial,1330.832031,1330.832031,[],True,True
+depot_free,0,1,1,depot_free-1-from-central-1-local,1092.984983,982.3671875,"[2, 3, 4]",False,False
+depot_free,0.5,1,1,depot_free-1-from-central-1-local,1093.484983,982.8671875,"[2, 3, 4]",False,False
+depot_free,1,1,1,depot_free-1-from-central-1-local,1093.984983,983.3671875,"[2, 3, 4]",False,False
+depot_free,5,1,1,depot_free-1-from-central-1-local,1097.984983,987.3671875,"[2, 3, 4]",False,False
+depot_free,10,1,1,depot_free-1-from-central-1-local,1102.984983,992.3671875,"[2, 3, 4]",False,False
+depot_free,20,1,1,depot_free-1-from-central-1-local,1112.984983,1002.367188,"[2, 3, 4]",False,False
+depot_free,29,1,1,depot_free-1-from-central-1-local,1121.984983,1011.367188,"[2, 3, 4]",False,False
+depot_free,30,1,1,depot_free-1-from-central-1-local,1122.984983,1012.367188,"[2, 3, 4]",False,False
+depot_free,40,1,1,depot_free-1-from-central-1-local,1132.984983,1022.367188,"[2, 3]",False,False
+depot_free,80,1,1,depot_free-1-from-central-1-local,1172.984983,1062.367188,[2],False,False
+depot_free,120,1,1,depot_free-1-from-central-1-local,1212.984983,1102.367188,[],True,False
+depot_free,200,1,1,depot_free-1-from-central-1-local,1292.984983,1182.367188,[],True,False
+depot_free,230,1,1,depot_free-1-from-central-1-local,1322.984983,1212.367188,[],True,False
+depot_free,238,0,0,depot_free-0-initial,1330.832031,1220.367188,[1],False,False
+depot_free,250,0,0,depot_free-0-initial,1330.832031,1232.367188,[1],False,False
+depot_high,0,1,1,depot_high-1-from-central-1-local,1092.984983,982.3671875,"[2, 3, 4]",False,False
+depot_high,0.5,1,1,depot_high-1-from-central-1-local,1093.484983,982.8671875,"[2, 3, 4]",False,False
+depot_high,1,1,1,depot_high-1-from-central-1-local,1093.984983,983.3671875,"[2, 3, 4]",False,False
+depot_high,5,1,1,depot_high-1-from-central-1-local,1097.984983,987.3671875,"[3, 4]",False,False
+depot_high,10,1,1,depot_high-1-from-central-1-local,1102.984983,992.3671875,"[3, 4]",False,False
+depot_high,20,1,1,depot_high-1-from-central-1-local,1112.984983,1002.367188,"[3, 4]",False,False
+depot_high,29,1,1,depot_high-1-from-central-1-local,1121.984983,1011.367188,"[3, 4]",False,False
+depot_high,30,1,1,depot_high-1-from-central-1-local,1122.984983,1012.367188,"[3, 4]",False,False
+depot_high,40,1,1,depot_high-1-from-central-1-local,1132.984983,1022.367188,[3],False,False
+depot_high,80,1,1,depot_high-1-from-central-1-local,1172.984983,1062.367188,[],True,False
+depot_high,120,1,1,depot_high-1-from-central-1-local,1212.984983,1102.367188,[],True,False
+depot_high,200,1,1,depot_high-1-from-central-1-local,1292.984983,1182.367188,[],True,False
+depot_high,230,1,1,depot_high-1-from-central-1-local,1322.984983,1212.367188,[],True,False
+depot_high,238,0,0,depot_high-0-initial,1330.832031,1220.367188,[1],False,False
+depot_high,250,0,0,depot_high-0-initial,1330.832031,1232.367188,[1],False,False
+dispatch,0,1,1,dispatch-1-from-central-1-local,1114.984983,1004.367188,"[2, 3, 4]",False,False
+dispatch,0.5,1,1,dispatch-1-from-central-1-local,1115.484983,1004.867188,"[2, 3, 4]",False,False
+dispatch,1,1,1,dispatch-1-from-central-1-local,1115.984983,1005.367188,"[2, 3, 4]",False,False
+dispatch,5,1,1,dispatch-1-from-central-1-local,1119.984983,1009.367188,"[3, 4]",False,False
+dispatch,10,1,1,dispatch-1-from-central-1-local,1124.984983,1014.367188,"[3, 4]",False,False
+dispatch,20,1,1,dispatch-1-from-central-1-local,1134.984983,1024.367188,"[3, 4]",False,False
+dispatch,29,1,1,dispatch-1-from-central-1-local,1143.984983,1033.367188,"[3, 4]",False,False
+dispatch,30,1,1,dispatch-1-from-central-1-local,1144.984983,1034.367188,"[3, 4]",False,False
+dispatch,40,1,1,dispatch-1-from-central-1-local,1154.984983,1044.367188,[3],False,False
+dispatch,80,1,1,dispatch-1-from-central-1-local,1194.984983,1084.367188,[],True,False
+dispatch,120,1,1,dispatch-1-from-central-1-local,1234.984983,1124.367188,[],True,False
+dispatch,200,1,1,dispatch-1-from-central-1-local,1314.984983,1204.367188,[],True,False
+dispatch,230,0,0,dispatch-0-initial,1330.832031,1234.367188,[1],False,False
+dispatch,238,0,0,dispatch-0-initial,1330.832031,1242.367188,[1],False,False
+dispatch,250,0,0,dispatch-0-initial,1330.832031,1254.367188,[1],False,False
+expensive,0,1,1,expensive-1-from-central-1-local,1092.984983,982.3671875,"[2, 3, 4]",False,False
+expensive,0.5,1,1,expensive-1-from-central-1-local,1093.484983,982.8671875,"[2, 3, 4]",False,False
+expensive,1,1,1,expensive-1-from-central-1-local,1093.984983,983.3671875,"[2, 3, 4]",False,False
+expensive,5,1,1,expensive-1-from-central-1-local,1097.984983,987.3671875,"[3, 4]",False,False
+expensive,10,1,1,expensive-1-from-central-1-local,1102.984983,992.3671875,"[3, 4]",False,False
+expensive,20,1,1,expensive-1-from-central-1-local,1112.984983,1002.367188,"[3, 4]",False,False
+expensive,29,1,1,expensive-1-from-central-1-local,1121.984983,1011.367188,"[3, 4]",False,False
+expensive,30,1,1,expensive-1-from-central-1-local,1122.984983,1012.367188,"[3, 4]",False,False
+expensive,40,1,1,expensive-1-from-central-1-local,1132.984983,1022.367188,[3],False,False
+expensive,80,1,1,expensive-1-from-central-1-local,1172.984983,1062.367188,[],True,False
+expensive,120,1,1,expensive-1-from-central-1-local,1212.984983,1102.367188,[],True,False
+expensive,200,1,1,expensive-1-from-central-1-local,1292.984983,1182.367188,[],True,False
+expensive,230,1,1,expensive-1-from-central-1-local,1322.984983,1212.367188,[],True,False
+expensive,238,0,0,expensive-0-initial,1330.832031,1220.367188,[1],False,False
+expensive,250,0,0,expensive-0-initial,1330.832031,1232.367188,[1],False,False
+floor,0,1,1,floor-1-from-central-1-local,1131.034494,1018.822309,"[2, 3, 4]",False,False
+floor,0.5,1,1,floor-1-from-central-1-local,1131.534494,1019.322309,"[2, 3, 4]",False,False
+floor,1,1,1,floor-1-from-central-1-local,1132.034494,1019.822309,"[2, 3, 4]",False,False
+floor,5,1,1,floor-1-from-central-1-local,1136.034494,1023.822309,"[2, 3, 4]",False,False
+floor,10,1,1,floor-1-from-central-1-local,1141.034494,1028.822309,"[3, 4]",False,False
+floor,20,1,1,floor-1-from-central-1-local,1151.034494,1038.822309,"[3, 4]",False,False
+floor,29,1,1,floor-1-from-central-1-local,1160.034494,1047.822309,"[3, 4]",False,False
+floor,30,1,1,floor-1-from-central-1-local,1161.034494,1048.822309,"[3, 4]",False,False
+floor,40,1,1,floor-1-from-central-1-local,1171.034494,1058.822309,[3],False,False
+floor,80,1,1,floor-1-from-central-1-local,1211.034494,1098.822309,[],True,False
+floor,120,1,1,floor-1-from-central-1-local,1251.034494,1138.822309,[],True,False
+floor,200,1,1,floor-1-from-central-1-local,1331.034494,1218.822309,[],True,False
+floor,230,1,1,floor-1-from-central-1-local,1361.034494,1248.822309,[],True,False
+floor,238,1,1,floor-1-from-central-1-local,1369.034494,1256.822309,[],True,False
+floor,250,1,1,floor-1-from-central-1-local,1381.034494,1268.822309,[],True,False
+free_fleet,0,1,1,free_fleet-1-from-central-1-local,1092.984983,982.3671875,"[2, 3, 4]",False,False
+free_fleet,0.5,1,1,free_fleet-1-from-central-1-local,1093.484983,982.8671875,"[2, 3, 4]",False,False
+free_fleet,1,1,1,free_fleet-1-from-central-1-local,1093.984983,983.3671875,"[2, 3, 4]",False,False
+free_fleet,5,1,1,free_fleet-1-from-central-1-local,1097.984983,987.3671875,"[3, 4]",False,False
+free_fleet,10,1,1,free_fleet-1-from-central-1-local,1102.984983,992.3671875,"[3, 4]",False,False
+free_fleet,20,1,1,free_fleet-1-from-central-1-local,1112.984983,1002.367188,"[3, 4]",False,False
+free_fleet,29,1,1,free_fleet-1-from-central-1-local,1121.984983,1011.367188,"[3, 4]",False,False
+free_fleet,30,1,1,free_fleet-1-from-central-1-local,1122.984983,1012.367188,"[3, 4]",False,False
+free_fleet,40,1,1,free_fleet-1-from-central-1-local,1132.984983,1022.367188,[3],False,False
+free_fleet,80,1,1,free_fleet-1-from-central-1-local,1172.984983,1062.367188,[],True,False
+free_fleet,120,1,1,free_fleet-1-from-central-1-local,1212.984983,1102.367188,[],True,False
+free_fleet,200,1,1,free_fleet-1-from-central-1-local,1292.984983,1182.367188,[],True,False
+free_fleet,230,1,1,free_fleet-1-from-central-1-local,1322.984983,1212.367188,[],True,False
+free_fleet,238,0,0,free_fleet-0-initial,1330.832031,1220.367188,[1],False,False
+free_fleet,250,0,0,free_fleet-0-initial,1330.832031,1232.367188,[1],False,False
+geodesic,0,1,1,geodesic-1-from-low-1-milp,1089.397965,982.3671875,"[2, 3, 4]",False,False
+geodesic,0.5,1,1,geodesic-1-from-low-1-milp,1089.897965,982.8671875,"[2, 3, 4]",False,False
+geodesic,1,1,1,geodesic-1-from-low-1-milp,1090.397965,983.3671875,"[2, 3, 4]",False,False
+geodesic,5,1,1,geodesic-1-from-low-1-milp,1094.397965,987.3671875,"[2, 3, 4]",False,False
+geodesic,10,1,1,geodesic-1-from-low-1-milp,1099.397965,992.3671875,"[3, 4]",False,False
+geodesic,20,1,1,geodesic-1-from-low-1-milp,1109.397965,1002.367188,"[3, 4]",False,False
+geodesic,29,1,1,geodesic-1-from-low-1-milp,1118.397965,1011.367188,"[3, 4]",False,False
+geodesic,30,1,1,geodesic-1-from-low-1-milp,1119.397965,1012.367188,"[3, 4]",False,False
+geodesic,40,1,1,geodesic-1-from-low-1-milp,1129.397965,1022.367188,[3],False,False
+geodesic,80,1,1,geodesic-1-from-low-1-milp,1169.397965,1062.367188,[],True,False
+geodesic,120,1,1,geodesic-1-from-low-1-milp,1209.397965,1102.367188,[],True,False
+geodesic,200,1,1,geodesic-1-from-low-1-milp,1289.397965,1182.367188,[],True,False
+geodesic,230,1,1,geodesic-1-from-low-1-milp,1319.397965,1212.367188,[],True,False
+geodesic,238,1,1,geodesic-1-from-low-1-milp,1327.397965,1220.367188,[],True,False
+geodesic,250,0,0,geodesic-0-initial,1330.832031,1232.367188,[1],False,False
+high,0,1,1,high-1-from-central-1-local,1162.712869,994.3671875,"[2, 3, 4]",False,False
+high,0.5,1,1,high-1-from-central-1-local,1163.212869,994.8671875,"[2, 3, 4]",False,False
+high,1,1,1,high-1-from-central-1-local,1163.712869,995.3671875,"[2, 3, 4]",False,False
+high,5,1,1,high-1-from-central-1-local,1167.712869,999.3671875,"[2, 3, 4]",False,False
+high,10,1,1,high-1-from-central-1-local,1172.712869,1004.367188,"[2, 3, 4]",False,False
+high,20,1,1,high-1-from-central-1-local,1182.712869,1014.367188,"[3, 4]",False,False
+high,29,1,1,high-1-from-central-1-local,1191.712869,1023.367188,"[3, 4]",False,False
+high,30,1,1,high-1-from-central-1-local,1192.712869,1024.367188,"[3, 4]",False,False
+high,40,1,1,high-1-from-central-1-local,1202.712869,1034.367188,"[3, 4]",False,False
+high,80,1,1,high-1-from-central-1-local,1242.712869,1074.367188,[3],False,False
+high,120,1,1,high-1-from-central-1-local,1282.712869,1114.367188,[],True,False
+high,200,0,0,high-0-initial,1330.832031,1194.367188,[1],False,False
+high,230,0,0,high-0-initial,1330.832031,1224.367188,[1],False,False
+high,238,0,0,high-0-initial,1330.832031,1232.367188,[1],False,False
+high,250,0,0,high-0-initial,1330.832031,1244.367188,[1],False,False
+interaction,0,1,1,interaction-1-from-low-1-milp,1575.846556,1394.0625,"[2, 3, 4]",False,False
+interaction,0.5,1,1,interaction-1-from-low-1-milp,1576.346556,1394.5625,"[2, 3, 4]",False,False
+interaction,1,1,1,interaction-1-from-low-1-milp,1576.846556,1395.0625,"[2, 3, 4]",False,False
+interaction,5,1,1,interaction-1-from-low-1-milp,1580.846556,1399.0625,"[2, 3, 4]",False,False
+interaction,10,1,1,interaction-1-from-low-1-milp,1585.846556,1404.0625,"[2, 3, 4]",False,False
+interaction,20,1,1,interaction-1-from-low-1-milp,1595.846556,1414.0625,"[3, 4]",False,False
+interaction,29,1,1,interaction-1-from-low-1-milp,1604.846556,1423.0625,"[3, 4]",False,False
+interaction,30,1,1,interaction-1-from-low-1-milp,1605.846556,1424.0625,"[3, 4]",False,False
+interaction,40,1,1,interaction-1-from-low-1-milp,1615.846556,1434.0625,"[3, 4]",False,False
+interaction,80,1,1,interaction-1-from-low-1-milp,1655.846556,1474.0625,[3],False,False
+interaction,120,1,1,interaction-1-from-low-1-milp,1695.846556,1514.0625,[],True,False
+interaction,200,1,1,interaction-1-from-low-1-milp,1775.846556,1594.0625,[],True,False
+interaction,230,1,1,interaction-1-from-low-1-milp,1805.846556,1624.0625,[],True,False
+interaction,238,1,1,interaction-1-from-low-1-milp,1813.846556,1632.0625,[],True,False
+interaction,250,1,1,interaction-1-from-low-1-milp,1825.846556,1644.0625,[],True,False
+labor,0,1,1,labor-1-from-central-1-local,1155.341928,982.3671875,"[2, 3, 4]",False,False
+labor,0.5,1,1,labor-1-from-central-1-local,1155.841928,982.8671875,"[2, 3, 4]",False,False
+labor,1,1,1,labor-1-from-central-1-local,1156.341928,983.3671875,"[2, 3, 4]",False,False
+labor,5,1,1,labor-1-from-central-1-local,1160.341928,987.3671875,"[2, 3, 4]",False,False
+labor,10,1,1,labor-1-from-central-1-local,1165.341928,992.3671875,"[3, 4]",False,False
+labor,20,1,1,labor-1-from-central-1-local,1175.341928,1002.367188,"[3, 4]",False,False
+labor,29,1,1,labor-1-from-central-1-local,1184.341928,1011.367188,"[3, 4]",False,False
+labor,30,1,1,labor-1-from-central-1-local,1185.341928,1012.367188,"[3, 4]",False,False
+labor,40,1,1,labor-1-from-central-1-local,1195.341928,1022.367188,"[3, 4]",False,False
+labor,80,1,1,labor-1-from-central-1-local,1235.341928,1062.367188,[3],False,False
+labor,120,1,1,labor-1-from-central-1-local,1275.341928,1102.367188,[],True,False
+labor,200,0,0,labor-0-initial,1330.832031,1182.367188,[1],False,False
+labor,230,0,0,labor-0-initial,1330.832031,1212.367188,[1],False,False
+labor,238,0,0,labor-0-initial,1330.832031,1220.367188,[1],False,False
+labor,250,0,0,labor-0-initial,1330.832031,1232.367188,[1],False,False
+low,0,2,2,low-2-local,1054.139877,1045.964919,"[1, 3, 4]",False,False
+low,0.5,2,2,low-2-local,1055.139877,1047.461795,"[1, 3, 4]",False,False
+low,1,1,1,low-1-from-central-1-local,1055.813985,1048.461795,"[2, 3, 4]",False,False
+low,5,1,1,low-1-from-central-1-local,1059.813985,1056.461795,[2],False,False
+low,10,1,1,low-1-from-central-1-local,1064.813985,1062.577316,[],True,False
+low,20,1,1,low-1-from-central-1-local,1074.813985,1072.577316,[],True,False
+low,29,1,1,low-1-from-central-1-local,1083.813985,1081.577316,[],True,False
+low,30,1,1,low-1-from-central-1-local,1084.813985,1082.577316,[],True,False
+low,40,1,1,low-1-from-central-1-local,1094.813985,1092.577316,[],True,False
+low,80,1,1,low-1-from-central-1-local,1134.813985,1132.577316,[],True,False
+low,120,1,1,low-1-from-central-1-local,1174.813985,1172.577316,[],True,False
+low,200,1,1,low-1-from-central-1-local,1254.813985,1252.577316,[],True,False
+low,230,1,1,low-1-from-central-1-local,1284.813985,1282.577316,[],True,False
+low,238,1,1,low-1-from-central-1-local,1292.813985,1290.577316,[],True,False
+low,250,1,1,low-1-from-central-1-local,1304.813985,1302.577316,[],True,False
+mileage,0,1,1,mileage-1-from-central-1-local,1118.254713,982.3671875,"[2, 3, 4]",False,False
+mileage,0.5,1,1,mileage-1-from-central-1-local,1118.754713,982.8671875,"[2, 3, 4]",False,False
+mileage,1,1,1,mileage-1-from-central-1-local,1119.254713,983.3671875,"[2, 3, 4]",False,False
+mileage,5,1,1,mileage-1-from-central-1-local,1123.254713,987.3671875,"[2, 3, 4]",False,False
+mileage,10,1,1,mileage-1-from-central-1-local,1128.254713,992.3671875,"[3, 4]",False,False
+mileage,20,1,1,mileage-1-from-central-1-local,1138.254713,1002.367188,"[3, 4]",False,False
+mileage,29,1,1,mileage-1-from-central-1-local,1147.254713,1011.367188,"[3, 4]",False,False
+mileage,30,1,1,mileage-1-from-central-1-local,1148.254713,1012.367188,"[3, 4]",False,False
+mileage,40,1,1,mileage-1-from-central-1-local,1158.254713,1022.367188,"[3, 4]",False,False
+mileage,80,1,1,mileage-1-from-central-1-local,1198.254713,1062.367188,[],True,False
+mileage,120,1,1,mileage-1-from-central-1-local,1238.254713,1102.367188,[],True,False
+mileage,200,1,1,mileage-1-from-central-1-local,1318.254713,1182.367188,[],True,False
+mileage,230,0,0,mileage-0-initial,1330.832031,1212.367188,[1],False,False
+mileage,238,0,0,mileage-0-initial,1330.832031,1220.367188,[1],False,False
+mileage,250,0,0,mileage-0-initial,1330.832031,1232.367188,[1],False,False
+near_switch,0,1,1,near_switch-1-from-near_switch-2-milp,500.3059354,493.6629567,"[2, 3, 4]",False,False
+near_switch,0.5,1,1,near_switch-1-from-near_switch-2-milp,500.8059354,494.9626771,"[2, 3, 4]",False,False
+near_switch,1,1,1,near_switch-1-from-near_switch-2-milp,501.3059354,495.9626771,"[2, 3, 4]",False,False
+near_switch,5,1,1,near_switch-1-from-near_switch-2-milp,505.3059354,502.1411517,[2],False,False
+near_switch,10,1,1,near_switch-1-from-near_switch-2-milp,510.3059354,507.1411517,[],True,False
+near_switch,20,1,1,near_switch-1-from-near_switch-2-milp,520.3059354,517.1411517,[],True,False
+near_switch,29,1,1,near_switch-1-from-near_switch-2-milp,529.3059354,526.1411517,[],True,False
+near_switch,30,1,1,near_switch-1-from-near_switch-2-milp,530.3059354,527.1411517,[],True,False
+near_switch,40,1,1,near_switch-1-from-near_switch-2-milp,540.3059354,537.1411517,[],True,False
+near_switch,80,0,0,near_switch-0-initial,550.1367188,550.1367188,[],True,True
+near_switch,120,0,0,near_switch-0-initial,550.1367188,550.1367188,[],True,True
+near_switch,200,0,0,near_switch-0-initial,550.1367188,550.1367188,[],True,True
+near_switch,230,0,0,near_switch-0-initial,550.1367188,550.1367188,[],True,True
+near_switch,238,0,0,near_switch-0-initial,550.1367188,550.1367188,[],True,True
+near_switch,250,0,0,near_switch-0-initial,550.1367188,550.1367188,[],True,True
+no_stock,0,1,1,no_stock-1-from-central-1-local,1092.984983,982.3671875,"[2, 3, 4]",False,False
+no_stock,0.5,1,1,no_stock-1-from-central-1-local,1093.484983,982.8671875,"[2, 3, 4]",False,False
+no_stock,1,1,1,no_stock-1-from-central-1-local,1093.984983,983.3671875,"[2, 3, 4]",False,False
+no_stock,5,1,1,no_stock-1-from-central-1-local,1097.984983,987.3671875,"[3, 4]",False,False
+no_stock,10,1,1,no_stock-1-from-central-1-local,1102.984983,992.3671875,"[3, 4]",False,False
+no_stock,20,1,1,no_stock-1-from-central-1-local,1112.984983,1002.367188,"[3, 4]",False,False
+no_stock,29,1,1,no_stock-1-from-central-1-local,1121.984983,1011.367188,"[3, 4]",False,False
+no_stock,30,1,1,no_stock-1-from-central-1-local,1122.984983,1012.367188,"[3, 4]",False,False
+no_stock,40,1,1,no_stock-1-from-central-1-local,1132.984983,1022.367188,[3],False,False
+no_stock,80,1,1,no_stock-1-from-central-1-local,1172.984983,1062.367188,[],True,False
+no_stock,120,1,1,no_stock-1-from-central-1-local,1212.984983,1102.367188,[],True,False
+no_stock,200,1,1,no_stock-1-from-central-1-local,1292.984983,1182.367188,[],True,False
+no_stock,230,1,1,no_stock-1-from-central-1-local,1322.984983,1212.367188,[],True,False
+no_stock,238,0,0,no_stock-0-initial,1330.832031,1220.367188,[1],False,False
+no_stock,250,0,0,no_stock-0-initial,1330.832031,1232.367188,[1],False,False
+poisson,0,1,1,poisson-1-from-poisson-2-local,1279.881123,1116.148438,"[2, 3, 4]",False,False
+poisson,0.5,1,1,poisson-1-from-poisson-2-local,1280.381123,1116.648438,"[2, 3, 4]",False,False
+poisson,1,1,1,poisson-1-from-poisson-2-local,1280.881123,1117.148438,"[2, 3, 4]",False,False
+poisson,5,1,1,poisson-1-from-poisson-2-local,1284.881123,1121.148438,"[2, 3, 4]",False,False
+poisson,10,1,1,poisson-1-from-poisson-2-local,1289.881123,1126.148438,"[2, 3, 4]",False,False
+poisson,20,1,1,poisson-1-from-poisson-2-local,1299.881123,1136.148438,"[2, 3, 4]",False,False
+poisson,29,1,1,poisson-1-from-poisson-2-local,1308.881123,1145.148438,"[2, 3, 4]",False,False
+poisson,30,1,1,poisson-1-from-poisson-2-local,1309.881123,1146.148438,"[2, 3, 4]",False,False
+poisson,40,1,1,poisson-1-from-poisson-2-local,1319.881123,1156.148438,"[2, 3, 4]",False,False
+poisson,80,1,1,poisson-1-from-poisson-2-local,1359.881123,1196.148438,"[2, 3]",False,False
+poisson,120,1,1,poisson-1-from-poisson-2-local,1399.881123,1236.148438,[2],False,False
+poisson,200,1,1,poisson-1-from-poisson-2-local,1479.881123,1316.148438,[],True,False
+poisson,230,1,1,poisson-1-from-poisson-2-local,1509.881123,1346.148438,[],True,False
+poisson,238,0,0,poisson-0-initial,1511.644531,1354.148438,[1],False,False
+poisson,250,0,0,poisson-0-initial,1511.644531,1366.148438,[1],False,False
+premium,0,1,1,premium-1-from-capacity20-1-milp,1097.449321,986.3671875,"[2, 3, 4]",False,False
+premium,0.5,1,1,premium-1-from-capacity20-1-milp,1097.949321,986.8671875,"[2, 3, 4]",False,False
+premium,1,1,1,premium-1-from-capacity20-1-milp,1098.449321,987.3671875,"[2, 3, 4]",False,False
+premium,5,1,1,premium-1-from-capacity20-1-milp,1102.449321,991.3671875,"[3, 4]",False,False
+premium,10,1,1,premium-1-from-capacity20-1-milp,1107.449321,996.3671875,"[3, 4]",False,False
+premium,20,1,1,premium-1-from-capacity20-1-milp,1117.449321,1006.367188,"[3, 4]",False,False
+premium,29,1,1,premium-1-from-capacity20-1-milp,1126.449321,1015.367188,"[3, 4]",False,False
+premium,30,1,1,premium-1-from-capacity20-1-milp,1127.449321,1016.367188,"[3, 4]",False,False
+premium,40,1,1,premium-1-from-capacity20-1-milp,1137.449321,1026.367188,[3],False,False
+premium,80,1,1,premium-1-from-capacity20-1-milp,1177.449321,1066.367188,[],True,False
+premium,120,1,1,premium-1-from-capacity20-1-milp,1217.449321,1106.367188,[],True,False
+premium,200,1,1,premium-1-from-capacity20-1-milp,1297.449321,1186.367188,[],True,False
+premium,230,1,1,premium-1-from-capacity20-1-milp,1327.449321,1216.367188,[],True,False
+premium,238,0,0,premium-0-initial,1330.832031,1224.367188,[1],False,False
+premium,250,0,0,premium-0-initial,1330.832031,1236.367188,[1],False,False
+priority,0,2,2,priority-2-from-priority-3-local,4303.988399,4148.78125,"[1, 3, 4]",False,False
+priority,0.5,2,2,priority-2-from-priority-3-local,4304.988399,4149.28125,"[1, 3, 4]",False,False
+priority,1,2,2,priority-2-from-priority-3-local,4305.988399,4149.78125,"[1, 3, 4]",False,False
+priority,5,2,2,priority-2-from-priority-3-local,4313.988399,4153.78125,"[1, 3, 4]",False,False
+priority,10,2,2,priority-2-from-priority-3-local,4323.988399,4158.78125,"[1, 3, 4]",False,False
+priority,20,2,2,priority-2-from-priority-3-local,4343.988399,4168.78125,"[1, 3, 4]",False,False
+priority,29,2,2,priority-2-from-priority-3-local,4361.988399,4177.78125,"[1, 3, 4]",False,False
+priority,30,1,1,priority-1-from-central-1-local,4363.809202,4178.78125,"[2, 3, 4]",False,False
+priority,40,1,1,priority-1-from-central-1-local,4373.809202,4188.78125,"[2, 3, 4]",False,False
+priority,80,1,1,priority-1-from-central-1-local,4413.809202,4228.78125,"[2, 3]",False,False
+priority,120,1,1,priority-1-from-central-1-local,4453.809202,4268.78125,[2],False,False
+priority,200,1,1,priority-1-from-central-1-local,4533.809202,4348.78125,[],True,False
+priority,230,1,1,priority-1-from-central-1-local,4563.809202,4378.78125,[],True,False
+priority,238,1,1,priority-1-from-central-1-local,4571.809202,4386.78125,[],True,False
+priority,250,1,1,priority-1-from-central-1-local,4583.809202,4398.78125,[],True,False
+quiet_value,0,1,1,quiet_value-1-local,272.1835101,215.0390625,"[2, 3, 4]",False,False
+quiet_value,0.5,1,1,quiet_value-1-local,272.6835101,216.5390625,"[2, 3, 4]",False,False
+quiet_value,1,1,1,quiet_value-1-local,273.1835101,218.0390625,"[2, 3, 4]",False,False
+quiet_value,5,0,0,quiet_value-0-initial,275.0683594,230.0390625,"[1, 3, 4]",False,False
+quiet_value,10,0,0,quiet_value-0-initial,275.0683594,245.0390625,"[3, 4]",False,False
+quiet_value,20,0,0,quiet_value-0-initial,275.0683594,275.0390625,[3],False,False
+quiet_value,29,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,30,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,40,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,80,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,120,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,200,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,230,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,238,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+quiet_value,250,0,0,quiet_value-0-initial,275.0683594,275.0683594,[],True,True
+rental,0,1,1,rental-1-from-low-1-milp,1575.846556,1394.0625,"[2, 3, 4]",False,False
+rental,0.5,1,1,rental-1-from-low-1-milp,1576.346556,1394.5625,"[2, 3, 4]",False,False
+rental,1,1,1,rental-1-from-low-1-milp,1576.846556,1395.0625,"[2, 3, 4]",False,False
+rental,5,1,1,rental-1-from-low-1-milp,1580.846556,1399.0625,"[2, 3, 4]",False,False
+rental,10,1,1,rental-1-from-low-1-milp,1585.846556,1404.0625,"[2, 3, 4]",False,False
+rental,20,1,1,rental-1-from-low-1-milp,1595.846556,1414.0625,"[3, 4]",False,False
+rental,29,1,1,rental-1-from-low-1-milp,1604.846556,1423.0625,"[3, 4]",False,False
+rental,30,1,1,rental-1-from-low-1-milp,1605.846556,1424.0625,"[3, 4]",False,False
+rental,40,1,1,rental-1-from-low-1-milp,1615.846556,1434.0625,"[3, 4]",False,False
+rental,80,1,1,rental-1-from-low-1-milp,1655.846556,1474.0625,[3],False,False
+rental,120,1,1,rental-1-from-low-1-milp,1695.846556,1514.0625,[],True,False
+rental,200,1,1,rental-1-from-low-1-milp,1775.846556,1594.0625,[],True,False
+rental,230,1,1,rental-1-from-low-1-milp,1805.846556,1624.0625,[],True,False
+rental,238,1,1,rental-1-from-low-1-milp,1813.846556,1632.0625,[],True,False
+rental,250,1,1,rental-1-from-low-1-milp,1825.846556,1644.0625,[],True,False
+return,0,2,2,return-2-from-return-3-local,2145.017045,2013.160156,"[1, 3, 4]",False,False
+return,0.5,1,1,return-1-from-central-1-local,2145.953733,2013.660156,"[2, 3, 4]",False,False
+return,1,1,1,return-1-from-central-1-local,2146.453733,2014.160156,"[2, 3, 4]",False,False
+return,5,1,1,return-1-from-central-1-local,2150.453733,2018.160156,"[2, 3, 4]",False,False
+return,10,1,1,return-1-from-central-1-local,2155.453733,2023.160156,"[2, 3, 4]",False,False
+return,20,1,1,return-1-from-central-1-local,2165.453733,2033.160156,"[2, 3, 4]",False,False
+return,29,1,1,return-1-from-central-1-local,2174.453733,2042.160156,"[3, 4]",False,False
+return,30,1,1,return-1-from-central-1-local,2175.453733,2043.160156,"[3, 4]",False,False
+return,40,1,1,return-1-from-central-1-local,2185.453733,2053.160156,"[3, 4]",False,False
+return,80,1,1,return-1-from-central-1-local,2225.453733,2093.160156,[],True,False
+return,120,1,1,return-1-from-central-1-local,2265.453733,2133.160156,[],True,False
+return,200,1,1,return-1-from-central-1-local,2345.453733,2213.160156,[],True,False
+return,230,1,1,return-1-from-central-1-local,2375.453733,2243.160156,[],True,False
+return,238,1,1,return-1-from-central-1-local,2383.453733,2251.160156,[],True,False
+return,250,1,1,return-1-from-central-1-local,2395.453733,2263.160156,[],True,False
+weekend,0,0,0,weekend-0-initial,70.55664062,64.47626277,"[1, 2, 3, 4]",False,False
+weekend,0.5,0,0,weekend-0-initial,70.55664062,66.47626277,"[1, 2, 3, 4]",False,False
+weekend,1,0,0,weekend-0-initial,70.55664062,68.10410643,"[1, 2, 3, 4]",False,False
+weekend,5,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,10,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,20,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,29,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,30,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,40,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,80,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,120,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,200,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,230,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,238,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True
+weekend,250,0,0,weekend-0-initial,70.55664062,70.55664062,[],True,True

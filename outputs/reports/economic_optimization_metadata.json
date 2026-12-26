@@ -1,0 +1,440 @@
+{
+  "config": {
+    "currency": "USD",
+    "scenario": "baseline",
+    "max_fleet": 4,
+    "seed": 710,
+    "central": {
+      "fixed_vehicle_cost_per_day": 40,
+      "dispatch_cost_per_vehicle": 8,
+      "cost_per_km": 0.55,
+      "labor_cost_per_hour": 25,
+      "optional_handling_cost_per_event": 0,
+      "penalty_per_unfulfilled_rental": 6,
+      "penalty_per_unfulfilled_return": 4,
+      "penalty_per_initial_depot_bike": 2,
+      "shortfall_cost": 0
+    },
+    "service_target": 0.95,
+    "modes": {
+      "fast": [
+        0,
+        2
+      ],
+      "standard": [
+        1,
+        5
+      ],
+      "thorough": [
+        12,
+        10
+      ]
+    },
+    "road_keys": {
+      "San Francisco": 25,
+      "San Jose": 12,
+      "Mountain View": 8,
+      "Palo Alto": 4,
+      "Redwood City": 0
+    },
+    "profiles": {
+      "low": {
+        "fixed_vehicle_cost_per_day": 10,
+        "dispatch_cost_per_vehicle": 0,
+        "cost_per_km": 0.25,
+        "labor_cost_per_hour": 15
+      },
+      "high": {
+        "fixed_vehicle_cost_per_day": 100,
+        "dispatch_cost_per_vehicle": 20,
+        "cost_per_km": 1,
+        "labor_cost_per_hour": 45
+      },
+      "free_fleet": {
+        "fixed_vehicle_cost_per_day": 0
+      },
+      "expensive": {
+        "fixed_vehicle_cost_per_day": 120
+      },
+      "dispatch": {
+        "dispatch_cost_per_vehicle": 30
+      },
+      "mileage": {
+        "cost_per_km": 2
+      },
+      "labor": {
+        "labor_cost_per_hour": 50
+      },
+      "quiet_value": {
+        "penalty_per_unfulfilled_rental": 1,
+        "penalty_per_unfulfilled_return": 1
+      },
+      "priority": {
+        "penalty_per_unfulfilled_rental": 20,
+        "penalty_per_unfulfilled_return": 20
+      },
+      "rental": {
+        "penalty_per_unfulfilled_rental": 12
+      },
+      "return": {
+        "penalty_per_unfulfilled_return": 12
+      },
+      "depot_free": {
+        "penalty_per_initial_depot_bike": 0
+      },
+      "depot_high": {
+        "penalty_per_initial_depot_bike": 20
+      },
+      "interaction": {
+        "fixed_vehicle_cost_per_day": 120,
+        "penalty_per_unfulfilled_rental": 12
+      },
+      "near_switch": {
+        "penalty_per_unfulfilled_rental": 2,
+        "penalty_per_unfulfilled_return": 2
+      },
+      "premium": {
+        "fixed_vehicle_cost_per_day": 65,
+        "cost_per_km": 0.85,
+        "dispatch_cost_per_vehicle": 12
+      },
+      "floor": {
+        "shortfall_cost": 25
+      }
+    },
+    "daily_fee_grid": [
+      0,
+      0.5,
+      1,
+      5,
+      10,
+      20,
+      29,
+      30,
+      40,
+      80,
+      120,
+      200,
+      230,
+      238,
+      250
+    ]
+  },
+  "elapsed_excluding_solver": 84.30754440001328,
+  "tables": {
+    "instances": {
+      "rows": 29,
+      "bytes": 7930,
+      "fields": {
+        "case": "VARCHAR",
+        "city": "VARCHAR",
+        "date": "VARCHAR",
+        "model": "VARCHAR",
+        "scenario": "VARCHAR",
+        "travel": "VARCHAR",
+        "matrix": "VARCHAR",
+        "currency": "VARCHAR",
+        "assumptions": "VARCHAR",
+        "rates": "VARCHAR",
+        "mode": "VARCHAR",
+        "Q": "BIGINT",
+        "stock": "BIGINT",
+        "service_target": "DOUBLE",
+        "fleet": "BIGINT",
+        "available_max": "BIGINT",
+        "used": "BIGINT",
+        "id": "VARCHAR",
+        "total": "DOUBLE",
+        "baseline": "DOUBLE",
+        "benefit": "DOUBLE",
+        "certified": "BOOLEAN",
+        "competing": "VARCHAR",
+        "lower": "DOUBLE",
+        "runtime": "DOUBLE",
+        "fleet_separated": "BOOLEAN"
+      }
+    },
+    "candidate_solutions": {
+      "rows": 7796,
+      "bytes": 166455,
+      "fields": {
+        "case": "VARCHAR",
+        "id": "VARCHAR",
+        "fleet": "BIGINT",
+        "method": "VARCHAR",
+        "R": "DOUBLE",
+        "T": "DOUBLE",
+        "P": "DOUBLE",
+        "H": "BIGINT",
+        "D": "DOUBLE",
+        "S": "BIGINT",
+        "station_pickups": "BIGINT",
+        "station_deliveries": "BIGINT",
+        "station_start": "BIGINT",
+        "station_end": "BIGINT",
+        "depot_end": "BIGINT",
+        "net_usage": "BIGINT",
+        "depot_returns": "BIGINT",
+        "used": "BIGINT",
+        "changed": "BIGINT",
+        "minutes": "DOUBLE",
+        "validated": "BOOLEAN",
+        "availability": "BIGINT",
+        "dispatch": "BIGINT",
+        "mileage": "DOUBLE",
+        "labor": "DOUBLE",
+        "handling": "BIGINT",
+        "rental_penalty": "DOUBLE",
+        "return_penalty": "DOUBLE",
+        "depot_penalty": "BIGINT",
+        "floor_penalty": "DOUBLE",
+        "operator": "DOUBLE",
+        "service": "DOUBLE",
+        "total": "DOUBLE",
+        "variable": "DOUBLE"
+      }
+    },
+    "fleet_comparison": {
+      "rows": 145,
+      "bytes": 18341,
+      "fields": {
+        "case": "VARCHAR",
+        "id": "VARCHAR",
+        "fleet": "BIGINT",
+        "method": "VARCHAR",
+        "R": "DOUBLE",
+        "T": "DOUBLE",
+        "P": "DOUBLE",
+        "H": "BIGINT",
+        "D": "DOUBLE",
+        "S": "BIGINT",
+        "station_pickups": "BIGINT",
+        "station_deliveries": "BIGINT",
+        "station_start": "BIGINT",
+        "station_end": "BIGINT",
+        "depot_end": "BIGINT",
+        "net_usage": "BIGINT",
+        "depot_returns": "BIGINT",
+        "used": "BIGINT",
+        "changed": "BIGINT",
+        "minutes": "DOUBLE",
+        "validated": "BOOLEAN",
+        "availability": "BIGINT",
+        "dispatch": "BIGINT",
+        "mileage": "DOUBLE",
+        "labor": "DOUBLE",
+        "handling": "BIGINT",
+        "rental_penalty": "DOUBLE",
+        "return_penalty": "DOUBLE",
+        "depot_penalty": "BIGINT",
+        "floor_penalty": "DOUBLE",
+        "operator": "DOUBLE",
+        "service": "DOUBLE",
+        "total": "DOUBLE",
+        "variable": "DOUBLE",
+        "lower": "DOUBLE",
+        "gap": "DOUBLE",
+        "status": "VARCHAR",
+        "mode": "VARCHAR",
+        "chosen": "BOOLEAN",
+        "baseline": "DOUBLE",
+        "gross_avoided": "DOUBLE",
+        "benefit": "DOUBLE",
+        "pct_change": "DOUBLE",
+        "prior": "DOUBLE",
+        "reference": "DOUBLE",
+        "milp": "DOUBLE"
+      }
+    },
+    "solver_benchmarks": {
+      "rows": 145,
+      "bytes": 11323,
+      "fields": {
+        "case": "VARCHAR",
+        "fleet": "BIGINT",
+        "full_bound": "DOUBLE",
+        "incumbent_total": "DOUBLE",
+        "status": "VARCHAR",
+        "seconds": "DOUBLE",
+        "bound": "DOUBLE",
+        "objective": "DOUBLE",
+        "variables": "DOUBLE",
+        "constraints": "DOUBLE",
+        "binary": "DOUBLE",
+        "integers": "DOUBLE",
+        "fallback": "VARCHAR",
+        "solver": "VARCHAR",
+        "gap": "DOUBLE",
+        "nodes": "DOUBLE",
+        "incumbent": "BOOLEAN",
+        "proven": "BOOLEAN",
+        "solve_id": "VARCHAR"
+      }
+    },
+    "station_allocations": {
+      "rows": 4550,
+      "bytes": 13327,
+      "fields": {
+        "id": "VARCHAR",
+        "station_id": "BIGINT",
+        "name": "VARCHAR",
+        "lat": "DOUBLE",
+        "lon": "DOUBLE",
+        "initial": "DOUBLE",
+        "final": "BIGINT",
+        "capacity": "DOUBLE",
+        "miss_rental": "DOUBLE",
+        "miss_return": "DOUBLE",
+        "depot_lat": "DOUBLE",
+        "depot_lon": "DOUBLE"
+      }
+    },
+    "routes": {
+      "rows": 105,
+      "bytes": 2792,
+      "fields": {
+        "id": "VARCHAR",
+        "vehicle": "BIGINT",
+        "km": "DOUBLE",
+        "minutes": "DOUBLE",
+        "start_load": "BIGINT",
+        "returned": "BIGINT",
+        "stops": "BIGINT",
+        "peak": "BIGINT"
+      }
+    },
+    "route_stops": {
+      "rows": 2012,
+      "bytes": 18441,
+      "fields": {
+        "id": "VARCHAR",
+        "vehicle": "BIGINT",
+        "seq": "BIGINT",
+        "previous": "DOUBLE",
+        "node": "BIGINT",
+        "name": "VARCHAR",
+        "lat": "DOUBLE",
+        "lon": "DOUBLE",
+        "km": "DOUBLE",
+        "travel": "DOUBLE",
+        "arrival": "BIGINT",
+        "pickup": "BIGINT",
+        "delivery": "BIGINT",
+        "departure": "BIGINT",
+        "initial": "DOUBLE",
+        "final": "DOUBLE",
+        "service": "DOUBLE",
+        "cum_km": "DOUBLE",
+        "cum_minutes": "DOUBLE"
+      }
+    },
+    "independent_evaluation": {
+      "rows": 145,
+      "bytes": 9520,
+      "fields": {
+        "case": "VARCHAR",
+        "id": "VARCHAR",
+        "fleet": "BIGINT",
+        "chosen": "BOOLEAN",
+        "draws": "BIGINT",
+        "rental_failures": "DOUBLE",
+        "return_failures": "DOUBLE",
+        "rental_rate": "DOUBLE",
+        "return_rate": "DOUBLE",
+        "initial_failures": "DOUBLE",
+        "operator": "DOUBLE",
+        "depot_penalty": "BIGINT",
+        "service": "DOUBLE",
+        "total": "DOUBLE",
+        "baseline": "DOUBLE",
+        "benefit": "DOUBLE",
+        "p05": "DOUBLE",
+        "median": "DOUBLE",
+        "p95": "DOUBLE",
+        "probability_better": "DOUBLE",
+        "benefit_se": "DOUBLE"
+      }
+    },
+    "selected_solutions": {
+      "rows": 29,
+      "bytes": 10828,
+      "fields": {
+        "case": "VARCHAR",
+        "id": "VARCHAR",
+        "fleet": "BIGINT",
+        "method": "VARCHAR",
+        "R": "DOUBLE",
+        "T": "DOUBLE",
+        "P": "DOUBLE",
+        "H": "BIGINT",
+        "D": "DOUBLE",
+        "S": "BIGINT",
+        "station_pickups": "BIGINT",
+        "station_deliveries": "BIGINT",
+        "station_start": "BIGINT",
+        "station_end": "BIGINT",
+        "depot_end": "BIGINT",
+        "net_usage": "BIGINT",
+        "depot_returns": "BIGINT",
+        "used": "BIGINT",
+        "changed": "BIGINT",
+        "minutes": "DOUBLE",
+        "validated": "BOOLEAN",
+        "availability": "BIGINT",
+        "dispatch": "BIGINT",
+        "mileage": "DOUBLE",
+        "labor": "DOUBLE",
+        "handling": "BIGINT",
+        "rental_penalty": "DOUBLE",
+        "return_penalty": "DOUBLE",
+        "depot_penalty": "BIGINT",
+        "floor_penalty": "DOUBLE",
+        "operator": "DOUBLE",
+        "service": "DOUBLE",
+        "total": "DOUBLE",
+        "variable": "DOUBLE",
+        "lower": "DOUBLE",
+        "gap": "DOUBLE",
+        "status": "VARCHAR",
+        "mode": "VARCHAR",
+        "chosen": "BOOLEAN",
+        "baseline": "DOUBLE",
+        "gross_avoided": "DOUBLE",
+        "benefit": "DOUBLE",
+        "pct_change": "DOUBLE",
+        "prior": "DOUBLE",
+        "reference": "DOUBLE",
+        "milp": "DOUBLE"
+      }
+    },
+    "break_even": {
+      "rows": 203,
+      "bytes": 4829,
+      "fields": {
+        "case": "VARCHAR",
+        "base_fleet": "BIGINT",
+        "new_fleet": "BIGINT",
+        "rental_avoided": "DOUBLE",
+        "return_avoided": "DOUBLE",
+        "extra_non_endpoint": "DOUBLE",
+        "equal_value": "DOUBLE",
+        "rental_value": "DOUBLE",
+        "fixed_per_added": "DOUBLE"
+      }
+    },
+    "common_fleet": {
+      "rows": 5,
+      "bytes": 940,
+      "fields": {
+        "fleet": "BIGINT",
+        "total": "DOUBLE",
+        "lower": "DOUBLE",
+        "availability": "BIGINT",
+        "used": "BIGINT",
+        "preferred": "BOOLEAN"
+      }
+    }
+  },
+  "solver_seconds_unique": 378.90313170009176,
+  "source": "Phase 5.1 planning curves and separate evaluation draws, Phase 6.1 OSRM car matrices"
+}

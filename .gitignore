@@ -54,3 +54,6 @@ secrets.*
 
 !/outputs/reports/optimization_refinement_dashboard.html
 !/outputs/reports/optimization_refinement_metadata.json
+!/outputs/reports/economic_*.csv
+!/outputs/reports/economic_optimization_metadata.json
+!/outputs/reports/economic_optimization_dashboard.html

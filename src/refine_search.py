@@ -13,7 +13,7 @@ def minimum(changes,capacity):
 def encode(routes,b,cfg,d):
     q=b.copy()
     arcs={}
-    stock=km=0
+    stock=km=total_minutes=0
     seen=set()
     if len(routes)>cfg["fleet"]:
         return None
@@ -42,6 +42,7 @@ def encode(routes,b,cfg,d):
                 load+=v
             prev=i
         km+=length
+        total_minutes+=elapsed+load*cfg["unload"]
         if length>cfg["km"] or elapsed+load*cfg["unload"]>cfg["minutes"]:
             return None
     if stock>cfg["stock"] or (cfg["budget"] is not None and km>cfg["budget"]):
@@ -49,6 +50,8 @@ def encode(routes,b,cfg,d):
     end=cfg["stock"]+sum(b.values())-sum(q.values())
     if end<0 or (cfg["storage"] is not None and end>cfg["storage"]):
         return None
+    if "minute_usd" in cfg:
+        return q,arcs,km,stock,total_minutes
     return q,arcs,km,stock
 
 
@@ -94,7 +97,10 @@ def improve(s,c,cfg,d,seed,rounds,fast=False):
         encoded=encode(paths,b,cfg,d)
         if encoded is None:
             return float("inf")
-        return sum(values[i][v] for path in paths for i,v in path)+w["D"]*encoded[2]+w["S"]*encoded[3]
+        extra=0
+        if "minute_usd" in cfg:
+            extra=cfg["minute_usd"]*encoded[4]+cfg["dispatch_usd"]*sum(map(bool,paths))
+        return sum(values[i][v] for path in paths for i,v in path)+w["D"]*encoded[2]+w["S"]*encoded[3]+extra
     best=value(routes)
     for _ in range(rounds):
         candidate=None

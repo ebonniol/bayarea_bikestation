@@ -79,6 +79,8 @@ def check(s,c,cfg,travel,coords,target,arcs,objective=None):
     require(sum(target.values())+end==sum(b.values())+cfg["stock"])
     norm={"norm_"+k:v/cfg["references"][k] for k,v in raw.items()}
     score=sum(cfg["weights"][k]*norm["norm_"+k] for k in raw)
+    if cfg.get("currency")=="USD":
+        score+=len(routes)*cfg["dispatch_usd"]+sum(r["minutes"] for r in routes)*cfg["minute_usd"]
     require(objective is None or math.isclose(score,objective,abs_tol=1e-5))
     result=dict(**raw,**norm,score=score,station_pickups=pickup,station_deliveries=delivery,
         station_start=sum(b.values()),station_end=sum(target.values()),depot_end=end,

@@ -38,6 +38,17 @@ stochastic_inventory_summary transit_proxy""".split()
 
 
 def inventory():
+    yield ROOT / "config/economic_optimization.json"
+    for table in ("instances","candidate_solutions","selected_solutions","fleet_comparison","solver_benchmarks",
+                  "station_allocations","routes","route_stops","independent_evaluation","break_even","common_fleet"):
+        for suffix in (".parquet","_preview.csv"):
+            yield OUT / "economic_optimization" / ("economic_"+table+suffix)
+    for name in ("optimization_report.md","math_formulation.md","assumptions.md","parameter_dictionary.md",
+                 "application_handoff.md","optimization_metadata.json","optimization_dashboard.html",
+                 "execution_summary.md","cost_breakdown.csv","capacity_comparison.csv","fleet_comparison.csv",
+                 "sensitivity.csv","break_even.csv","independent_evaluation.csv","solver_benchmarks.csv","common_fleet.csv",
+                 "availability_sweep.csv"):
+        yield OUT / "reports" / ("economic_"+name)
     yield ROOT / "config/optimization_refinement.json"
     for table in ("instances","solver_progress","station_allocations","routes","route_stops",
                   "selection_history","economic_handoff","selected_solutions"):
