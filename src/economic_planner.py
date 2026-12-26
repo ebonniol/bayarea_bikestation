@@ -32,7 +32,9 @@ def portfolio(city,date,model):
 
 def plan(city,date,model="hurdle",scenario="baseline",min_fleet=0,max_fleet=None,Q=12,stock=6,
          rates=None,travel="road",mode="standard",service_target=None,times=None,cache=False,
-         name="custom",details=False):
+         name="custom",details=False,buffer=0):
+    if type(buffer) is not int or buffer not in (0,10,15):
+        raise ValueError("unsupported route buffer")
     start=time.perf_counter()
     if scenario!="baseline":
         raise ValueError("matching scenario curves required")
@@ -67,6 +69,7 @@ def plan(city,date,model="hurdle",scenario="baseline",min_fleet=0,max_fleet=None
         cache_audit.clear()
         first=len(records)
         cfg=configure(p,n,Q,stock,mode,target,times)
+        cfg["minutes"]-=buffer
         initial=candidate("initial",b,{})
         if not n:
             baseline=initial
@@ -87,7 +90,7 @@ def plan(city,date,model="hurdle",scenario="baseline",min_fleet=0,max_fleet=None
                     candidate(("reference_" if reference else "prior_")+old,*x[:2])
             seed=greedy(s,c,cfg,d)
             candidate("greedy",*seed)
-            q,a,info=exact(s,c,cfg,d,cache)
+            q,a,info=exact(s,c,cfg,d,cache and not buffer)
             if q is not None:
                 candidate("milp",q,a,info["objective"])
             best=min(records[first:],key=rank)
@@ -117,7 +120,7 @@ def plan(city,date,model="hurdle",scenario="baseline",min_fleet=0,max_fleet=None
     q,a,routes,events=plans[winner["id"]]
     reference=baseline["total"]
     result=dict(case=name,city=city,date=date,model=model,scenario=scenario,travel=travel,matrix=matrix,
-        currency="USD",assumptions="illustrative",rates=p,mode=mode,Q=Q,stock=stock,service_target=target,
+        buffer=buffer,limit=cfg["minutes"],currency="USD",assumptions="illustrative",rates=p,mode=mode,Q=Q,stock=stock,service_target=target,
         fleet=chosen,available_max=maximum,used=winner["used"],id=winner["id"],total=winner["total"],
         baseline=reference,benefit=reference-winner["total"],certified=certify(valid,chosen),
         competing=[n for n,r in valid.items() if n!=chosen and r["lower"]<winner["total"]-1e-5],

@@ -26,3 +26,12 @@ These rules apply to every phase.
 - Resolve failures before reporting success. Use format-specific readers and bounded samples. A text editor rejecting binary Parquet does not establish an access failure. Check DuckDB schema, row count and sample records. Validate notebooks as JSON without executing them.
 
 
+
+## Phase 8 | Local decision support
+
+Implemented FastAPI with static JavaScript, SVG and Leaflet in app/. From the repository root run
+`.venv\Scripts\python.exe -m uvicorn app.backend.main:api --port 8765` and open http://127.0.0.1:8765.
+Use existing frozen outputs. Refresh the fast example with `python app/backend/data.py` after changing inputs.
+Route reserves reduce the 150-minute constraint. Baseline only, weather-free forecasts, schematic routes,
+hypothetical depots and illustrative costs. Read outputs/reports/application_report.md before changes.
+Phase 9 visual refinement and deployment require separate authorization.

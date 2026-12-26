@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bay Shift · Bicycle planning</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body><form id="planner">
+<header><button type="button" id="toggle" aria-label="Toggle settings">&#9776;</button><strong>Bay Shift</strong>
+<select id="city" aria-label="City"></select><select id="date" aria-label="Date"></select>
+<select id="model" aria-label="Forecast"><option value="hurdle">Hurdle</option><option value="poisson_history">Poisson history</option></select>
+<button id="run">Calculate</button><button type="button" id="show">Results</button></header>
+<main><aside id="settings"><h2>Plan settings</h2>
+<p>Weather-free forecast · Baseline</p>
+<select id="preset" aria-label="Preset"><option>Balanced economics</option><option>Service priority</option><option>Operating cost priority</option><option>Minimize depot loading</option><option disabled>Custom</option></select>
+<section id="fields"></section>
+<label>Travel<select id="travel"><option value="road">Road matrix</option><option value="geodesic">Geodesic</option></select></label>
+<label title="Time reserved within 150 minutes">Buffer<select id="buffer"><option value="0">0 min</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
+<label title="Fast uses local search. Standard and thorough allow 1 and 12 seconds per positive fleet for exact search.">Search<select id="mode"><option>fast</option><option>standard</option><option>thorough</option></select></label>
+<button type="button" id="reset">Reset defaults</button></aside>
+<div id="canvas"><div id="map"></div>
+<div id="bar"><select id="layer" aria-label="Basemap"><option>Street</option><option>Satellite</option><option>Plain</option></select><button type="button" id="fit">Fit city</button></div>
+<div id="timeline"><div id="status" role="status"></div><div id="tiles"></div>
+<b id="time"></b> <input type="range" min="0" max="23" value="8" id="hour" aria-label="Hour">
+<div><i></i> Rental shortage <i class="orange"></i> Surplus / blocked returns · Daily risk</div>
+<div>+ deliver / · collect · D hypothetical depot · Schematic lines</div></div></div>
+<aside id="results"><button type="button" class="close" id="hide">&times;</button><div id="detail"></div><div id="summary"></div></aside>
+</main></form><script src="vendor/leaflet.js"></script><script src="app.js"></script></body></html>

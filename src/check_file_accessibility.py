@@ -38,6 +38,14 @@ stochastic_inventory_summary transit_proxy""".split()
 
 
 def inventory():
+    yield ROOT / "phase8_review.zip"
+    for name in ("report.md", "architecture.md", "limitations.md", "validation_report.md",
+                 "desktop.png", "mobile.png"):
+        yield OUT / "reports" / ("application_" + name)
+    for name in ("backend/example.json","backend/data.py","backend/main.py","frontend/index.html",
+                 "frontend/style.css","frontend/app.js","frontend/vendor/leaflet.js",
+                 "frontend/vendor/leaflet.css","frontend/vendor/LICENSE"):
+        yield ROOT / "app" / name
     yield ROOT / "config/economic_optimization.json"
     for table in ("instances","candidate_solutions","selected_solutions","fleet_comparison","solver_benchmarks",
                   "station_allocations","routes","route_stops","independent_evaluation","break_even","common_fleet"):
@@ -126,6 +134,19 @@ def inspect(path, db, preview):
         prefix = stream.read(2)
         if not prefix:
             raise ValueError("empty file")
+    if ext == ".zip":
+        import zipfile
+        with zipfile.ZipFile(path) as archive:
+            if archive.testzip() or not archive.namelist():
+                raise ValueError("invalid archive")
+        return "verified archive"
+    if ext == ".png":
+        import struct
+        with path.open("rb") as stream:
+            if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+                raise ValueError("invalid PNG")
+            stream.read(8)
+            return "PNG %dx%d" % struct.unpack(">II", stream.read(8))
     if ext in (".parquet", ".csv"):
         parquet = ext == ".parquet"
         rel = (db.read_parquet(str(path)) if parquet else
@@ -143,7 +164,7 @@ def inspect(path, db, preview):
             if expected and count != expected:
                 raise ValueError(f"{count} rows, expected {expected}")
         return f"{count} rows, {len(schema)} columns, {len(sample)} sampled"
-    if ext not in (".md", ".html", ".py", ".js", ".json", ".ipynb"):
+    if ext not in (".md", ".html", ".py", ".js", ".css", ".json", ".ipynb"):
         return "format unsupported by validator, byte access only"
     encoding = "utf-16" if prefix in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
     text = path.read_text(encoding=encoding)

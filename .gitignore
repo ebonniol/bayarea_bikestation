@@ -15,6 +15,7 @@ secrets.*
 /outputs/*
 !/outputs/reports/
 /outputs/reports/*
+!/outputs/reports/application_*.png
 !/outputs/reports/*.md
 !/outputs/reports/station_network_map.html
 !/outputs/reports/eda_dashboard.html

@@ -309,3 +309,12 @@ See the [analysis](outputs/reports/economic_optimization_report.md), [registry](
 The primary forecast is weather-free. Completed trips censor latent demand, unrecorded redistribution can alter observed stocks and registered capacity may differ from usable docks. Missing or invalid openings preclude execution, including July 8. Independent arrival and departure forecasts cannot ensure physical conservation of customer trips. Operator movements conserve bicycles exactly. Depots are hypothetical. Road matrices are contemporary, not historical. Vehicle limits and service times are illustrative. Midnight decisions assume instantaneous day-start repositioning, one visit per station and no demand during transfers. They cannot justify routes finished before forecast issue. Time-limited solutions may be approximate and the economic coefficients are unverified.
 
 Future work remains separate. Use app interactions, station searches, failed unlocks and abandoned attempts to estimate latent demand. Model substitution between nearby stations. Reconstruct individual bicycle histories from bike_id, origin, destination and timestamps. Investigate gaps as possible unrecorded relocation without treating discrepancies as proof. Obtain condition, maintenance and repair records to assess bicycle availability and reliability. Investigate maintenance-aware redistribution, origin-destination-linked customer demand and bicycle conservation, dynamic intraday redistribution and validated weather-dependent forecasts.
+
+## Phase 8 | Local decision support
+
+Implemented FastAPI with static JavaScript, SVG and Leaflet in app/. From the repository root run
+`.venv\Scripts\python.exe -m uvicorn app.backend.main:api --port 8765` and open http://127.0.0.1:8765.
+Use existing frozen outputs. Refresh the fast example with `python app/backend/data.py` after changing inputs.
+Route reserves reduce the 150-minute constraint. Baseline only, weather-free forecasts, schematic routes,
+hypothetical depots and illustrative costs. Read outputs/reports/application_report.md before changes.
+Phase 9 visual refinement and deployment require separate authorization.
